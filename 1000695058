@@ -1,0 +1,2625 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JoyBoy Store</title>
+  <meta name="description" content="متجر إلكتروني شامل متعدد الفئات بطابع هادئ وفخم مع مساعد ذكي مجاني وطلب مباشر عبر واتساب" />
+  <meta name="theme-color" content="#313D29" />
+  <meta name="application-name" content="JoyBoy Store" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="JoyBoy Store" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta property="og:title" content="JoyBoy Store" />
+  <meta property="og:site_name" content="JoyBoy Store" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --beige-50: #FAF7F2;
+      --beige-100: #F4ECE1;
+      --beige-200: #E9DCC9;
+      --beige-300: #D8C5A8;
+      --olive-900: #252E1E;
+      --olive-800: #313D29;
+      --olive-700: #3F4E35;
+      --olive-600: #556649;
+      --olive-100: #E7ECE3;
+      --olive-50: #F2F5EF;
+      --ink: #22261E;
+      --muted: #666B5F;
+      --line: #E2D9CB;
+      --surface: #FFFFFF;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background-color: var(--beige-50);
+      color: var(--ink);
+      font-family: 'IBM Plex Sans Arabic', 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    html[dir="ltr"] body {
+      font-family: 'Inter', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+    }
+    .font-brand {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: 0.04em;
+    }
+
+    /* Smooth scrollbars */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: var(--beige-100); }
+    ::-webkit-scrollbar-thumb { background: var(--beige-300); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--olive-600); }
+
+    /* Card hover lift */
+    .product-card {
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms ease, border-color 280ms ease;
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px -18px rgba(37, 46, 30, 0.18);
+      border-color: var(--beige-300);
+    }
+    .product-card .art-wrap {
+      transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .product-card:hover .art-wrap {
+      transform: scale(1.03);
+    }
+
+    /* Drawer transition */
+    .drawer-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 260ms ease;
+    }
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .drawer-panel {
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    html[dir="rtl"] .drawer-panel { transform: translateX(-100%); }
+    html[dir="ltr"] .drawer-panel { transform: translateX(100%); }
+    html[dir="rtl"] .drawer-panel.open,
+    html[dir="ltr"] .drawer-panel.open { transform: translateX(0); }
+
+    /* Modal fade */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-box {
+      transform: translateY(14px) scale(0.985);
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.open .modal-box {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Subtle grain overlay for hero */
+    .hero-surface {
+      background:
+        radial-gradient(circle at 18% 22%, rgba(255,255,255,0.68) 0%, rgba(255,255,255,0) 48%),
+        radial-gradient(circle at 86% 78%, rgba(63,78,53,0.12) 0%, rgba(63,78,53,0) 44%),
+        linear-gradient(135deg, #F7F1E8 0%, #EFE5D5 55%, #E7DDD0 100%);
+    }
+
+    /* Hide scrollbar on pill row */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Toast */
+    .toast-item {
+      animation: toastIn 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Announcement Bar -->
+  <div class="bg-[#252E1E] text-[#F4ECE1] text-xs py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <span id="announcementText" class="tracking-wide font-light">توصيل سريع داخل المملكة العربية السعودية (مندوب / تسليم) · الدفع عند الاستلام متاح</span>
+      <span id="announcementWa" class="inline-flex items-center gap-1.5 text-[#D8C5A8] font-medium" dir="ltr">
+        <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+        <span>0570896793</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Main Sticky Header -->
+  <header class="sticky top-0 z-30 bg-[#FAF7F2]/92 backdrop-blur-md border-b border-[#E2D9CB]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <a href="#top" id="brandLink" class="flex items-center gap-2.5 shrink-0 group">
+        <span class="w-9 h-9 rounded-full bg-[#313D29] text-[#F4ECE1] flex items-center justify-center shadow-sm group-hover:bg-[#3F4E35] transition-colors">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </span>
+        <div class="flex flex-col leading-none">
+          <span class="font-brand text-2xl sm:text-[26px] font-bold text-[#252E1E]">JoyBoy</span>
+          <span id="brandSub" class="text-[10px] tracking-[0.14em] uppercase text-[#666B5F] mt-0.5">متجر مختار</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-[#3F4E35]">
+        <a href="#catalog" class="hover:text-[#252E1E] transition-colors" data-i18n="navCatalog">المتجر</a>
+        <a href="#categoriesStrip" class="hover:text-[#252E1E] transition-colors" data-i18n="navCategories">التصنيفات</a>
+        <a href="#whyJoyBoy" class="hover:text-[#252E1E] transition-colors" data-i18n="navAbout">لماذا JoyBoy</a>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <button id="langToggleBtn" type="button" class="px-3 py-1.5 rounded-full border border-[#D8C5A8] bg-white/80 hover:bg-white text-[#252E1E] text-xs font-semibold transition-colors inline-flex items-center gap-1.5">
+          <i data-lucide="globe" class="w-3.5 h-3.5 text-[#3F4E35]"></i>
+          <span id="langToggleLabel">EN</span>
+        </button>
+
+        <button id="adminEntryBtn" type="button" aria-label="لوحة الإدارة" class="p-2 rounded-full border border-[#E2D9CB] bg-white/80 hover:bg-[#E7ECE3] text-[#3F4E35] transition-colors" title="لوحة الإدارة">
+          <i data-lucide="shield" class="w-4 h-4"></i>
+        </button>
+
+        <button id="cartOpenBtn" type="button" class="relative px-3.5 py-2 rounded-full bg-[#313D29] hover:bg-[#252E1E] text-[#FAF7F2] text-sm font-medium inline-flex items-center gap-2 transition-colors shadow-sm">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          <span class="hidden sm:inline" data-i18n="cartBtn">السلة</span>
+          <span id="cartCountBadge" class="min-w-[20px] h-5 px-1.5 rounded-full bg-[#E9DCC9] text-[#252E1E] text-[11px] font-bold inline-flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Storefront View -->
+  <main id="storeView" class="flex-1">
+    <!-- Hero Section -->
+    <section id="top" class="hero-surface border-b border-[#E2D9CB]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div class="lg:col-span-6 space-y-5 sm:space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/75 border border-[#DDD2C2] text-[#3F4E35] text-xs font-medium">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#3F4E35]"></span>
+            <span data-i18n="heroEyebrow">مجموعة مختارة بطابع هادئ وفخم</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-bold text-[#252E1E] leading-[1.18] tracking-tight" data-i18n="heroTitle">
+            تفاصيل يومية منتقاة<br class="hidden sm:block" /> بأناقة هادئة
+          </h1>
+
+          <p id="heroSubtitle" class="text-base sm:text-lg text-[#555A4F] leading-relaxed max-w-xl" data-i18n="heroDesc">
+            متجر JoyBoy يجمع لك الأزياء، الإلكترونيات، العطور، مستلزمات المنزل، والساعات في تجربة تسوّق مريحة وسريعة مع توصيل داخل السعودية وطلب مباشر عبر واتساب.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#catalog" class="px-6 py-3 rounded-full bg-[#313D29] hover:bg-[#252E1E] text-[#FAF7F2] text-sm font-semibold inline-flex items-center gap-2 shadow-sm transition-all">
+              <span data-i18n="heroCtaPrimary">تسوّق التشكيلة</span>
+              <i data-lucide="arrow-down" class="w-4 h-4"></i>
+            </a>
+            <button id="heroQuickOrderBtn" type="button" class="px-5 py-3 rounded-full bg-white hover:bg-[#F4ECE1] text-[#252E1E] border border-[#D8C5A8] text-sm font-medium inline-flex items-center gap-2 transition-colors">
+              <i data-lucide="message-circle" class="w-4 h-4 text-[#3F4E35]"></i>
+              <span data-i18n="heroCtaSecondary">الطلب عبر واتساب</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Editorial Visual Showcase -->
+        <div class="lg:col-span-6">
+          <div class="relative rounded-3xl overflow-hidden border border-[#DED2C0] bg-[#FFFFFF] shadow-[0_24px_60px_-24px_rgba(37,46,30,0.22)] p-4 sm:p-5">
+            <div class="grid grid-cols-12 gap-3 sm:gap-4 items-stretch">
+              <div class="col-span-7 rounded-2xl overflow-hidden bg-[#F4ECE1] relative min-h-[240px] sm:min-h-[300px] flex flex-col justify-between p-5 border border-[#E7DAC6]">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-1 rounded-full bg-white/85 text-[#313D29] text-[11px] font-semibold" data-i18n="heroCardTag1">إصدار موسمي</span>
+                  <span class="text-[#3F4E35] text-xs font-medium">JoyBoy</span>
+                </div>
+                <div class="my-auto py-3 flex items-center justify-center">
+                  <svg viewBox="0 0 220 200" class="w-40 sm:w-48 h-auto drop-shadow-md">
+                    <defs>
+                      <linearGradient id="hbBottle" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+                        <stop offset="100%" stop-color="#E7DCCB" stop-opacity="0.92"/>
+                      </linearGradient>
+                      <linearGradient id="hbCap" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#252E1E"/>
+                        <stop offset="55%" stop-color="#3F4E35"/>
+                        <stop offset="100%" stop-color="#2C3625"/>
+                      </linearGradient>
+                    </defs>
+                    <ellipse cx="110" cy="176" rx="68" ry="12" fill="#D5C4AC" opacity="0.55"/>
+                    <rect x="64" y="68" width="92" height="106" rx="18" fill="url(#hbBottle)" stroke="#CBB99E" stroke-width="1.5"/>
+                    <rect x="78" y="96" width="64" height="50" rx="8" fill="#FAF7F2" stroke="#DCD0BE" stroke-width="1"/>
+                    <text x="110" y="119" text-anchor="middle" fill="#252E1E" font-family="Cormorant Garamond, serif" font-size="14" font-weight="700">JOYBOY</text>
+                    <text x="110" y="133" text-anchor="middle" fill="#556649" font-family="Inter, sans-serif" font-size="6.5" letter-spacing="1.6">OLIVE OUD</text>
+                    <rect x="92" y="54" width="36" height="16" rx="3" fill="#DDD0BA"/>
+                    <rect x="86" y="24" width="48" height="32" rx="6" fill="url(#hbCap)"/>
+                    <path d="M162 42c16 8 24 22 22 40-16-8-24-22-22-40Z" fill="#556649" opacity="0.3"/>
+                    <path d="M148 56c12 10 16 24 12 38-12-8-16-22-12-38Z" fill="#3F4E35" opacity="0.22"/>
+                  </svg>
+                </div>
+                <div class="flex items-end justify-between border-t border-[#E2D6C3] pt-3">
+                  <div>
+                    <div class="text-xs text-[#666B5F]" data-i18n="heroCardLabel1">عطور وعناية</div>
+                    <div class="text-sm font-semibold text-[#252E1E]" data-i18n="heroCardName1">عطر عود الزيتون</div>
+                  </div>
+                  <div class="text-sm font-bold text-[#313D29]">320 <span class="text-xs font-medium" data-i18n="currency">ر.س</span></div>
+                </div>
+              </div>
+
+              <div class="col-span-5 flex flex-col gap-3 sm:gap-4">
+                <div class="flex-1 rounded-2xl bg-[#313D29] text-[#F4ECE1] p-4 flex flex-col justify-between">
+                  <div class="w-8 h-8 rounded-full bg-[#FAF7F2]/15 flex items-center justify-center">
+                    <i data-lucide="truck" class="w-4 h-4 text-[#E9DCC9]"></i>
+                  </div>
+                  <div class="mt-4">
+                    <div class="text-xs text-[#D8C5A8]" data-i18n="heroStatTop">داخل السعودية</div>
+                    <div class="text-sm sm:text-base font-semibold leading-snug mt-0.5" data-i18n="heroStatVal">مندوب أو تسليم مباشر</div>
+                  </div>
+                </div>
+                <div class="flex-1 rounded-2xl bg-[#FAF7F2] border border-[#E2D9CB] p-4 flex flex-col justify-between">
+                  <div class="flex items-center justify-between">
+                    <span class="w-8 h-8 rounded-full bg-[#E7ECE3] flex items-center justify-center">
+                      <i data-lucide="wallet" class="w-4 h-4 text-[#313D29]"></i>
+                    </span>
+                    <span class="text-[11px] font-semibold text-[#3F4E35] bg-[#E7ECE3] px-2 py-0.5 rounded-full" data-i18n="heroActive">مفعّل</span>
+                  </div>
+                  <div class="mt-4">
+                    <div class="text-xs text-[#666B5F]" data-i18n="heroPayTop">طريقة الدفع</div>
+                    <div class="text-sm sm:text-base font-semibold text-[#252E1E] mt-0.5" data-i18n="heroPayVal">الدفع عند الاستلام</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories Strip -->
+    <section id="categoriesStrip" class="max-w-7xl mx-auto px-4 sm:px-6 pt-10 sm:pt-12">
+      <div class="flex items-end justify-between gap-4 mb-5">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-[#252E1E]" data-i18n="categoriesHeading">تسوّق حسب الفئة</h2>
+          <p class="text-xs sm:text-sm text-[#666B5F] mt-1" data-i18n="categoriesSub">هيكل مبسّط يسهّل وصولك لما تحتاجه بسرعة</p>
+        </div>
+        <button id="clearCatBtn" type="button" class="text-xs font-semibold text-[#3F4E35] hover:text-[#252E1E] underline underline-offset-4" data-i18n="viewAll">عرض الكل</button>
+      </div>
+      <div id="categoryCardsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4"></div>
+    </section>
+
+    <!-- Catalog & Search Section -->
+    <section id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+      <div class="bg-white rounded-3xl border border-[#E2D9CB] p-4 sm:p-6 shadow-[0_12px_36px_-24px_rgba(37,46,30,0.18)] mb-6 sm:mb-8">
+        <div class="flex flex-col lg:flex-row lg:items-center gap-3 sm:gap-4 justify-between">
+          <!-- Search input -->
+          <div class="relative flex-1 max-w-xl">
+            <i data-lucide="search" class="w-4 h-4 text-[#666B5F] absolute top-1/2 -translate-y-1/2 start-3.5 pointer-events-none"></i>
+            <input
+              id="searchInput"
+              type="search"
+              class="w-full ps-10 pe-4 py-2.5 rounded-full bg-[#FAF7F2] border border-[#E2D9CB] focus:border-[#3F4E35] focus:bg-white focus:outline-none text-sm text-[#252E1E] placeholder-[#8A8D84] transition-colors"
+              placeholder="ابحث عن منتج، عطر، سماعة، ساعة..."
+            />
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+            <div class="inline-flex items-center gap-2 text-xs text-[#666B5F]">
+              <span id="resultsCount" class="font-semibold text-[#252E1E]">0</span>
+              <span data-i18n="itemsLabel">منتج</span>
+            </div>
+
+            <select id="sortSelect" class="px-4 py-2 rounded-full bg-[#FAF7F2] border border-[#E2D9CB] text-xs sm:text-sm font-medium text-[#252E1E] focus:outline-none focus:border-[#3F4E35]">
+              <option value="featured" data-i18n="sortFeatured">الترتيب: المميزة</option>
+              <option value="price_asc" data-i18n="sortPriceAsc">السعر: من الأقل للأعلى</option>
+              <option value="price_desc" data-i18n="sortPriceDesc">السعر: من الأعلى للأقل</option>
+              <option value="rating" data-i18n="sortRating">الأعلى تقييماً</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="filterPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-4 mt-4 border-t border-[#EFE7DB]"></div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6"></div>
+
+      <!-- Empty state -->
+      <div id="emptyState" class="hidden text-center py-16 bg-white rounded-3xl border border-[#E2D9CB]">
+        <div class="w-12 h-12 rounded-full bg-[#F4ECE1] text-[#3F4E35] mx-auto flex items-center justify-center mb-3">
+          <i data-lucide="search-x" class="w-5 h-5"></i>
+        </div>
+        <h3 class="text-base font-semibold text-[#252E1E]" data-i18n="noResultsTitle">لا توجد منتجات مطابقة</h3>
+        <p class="text-sm text-[#666B5F] mt-1 mb-4" data-i18n="noResultsDesc">جرّب تعديل كلمة البحث أو اختيار فئة أخرى</p>
+        <button id="resetFiltersBtn" type="button" class="px-5 py-2 rounded-full bg-[#313D29] text-[#FAF7F2] text-xs font-semibold" data-i18n="resetFilters">إعادة ضبط الفلاتر</button>
+      </div>
+    </section>
+
+    <!-- Trust / Why JoyBoy Section -->
+    <section id="whyJoyBoy" class="bg-[#EFE6D8]/70 border-t border-[#E2D9CB] py-12 sm:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-xl mx-auto mb-10">
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#252E1E]" data-i18n="whyTitle">تجربة تسوّق هادئة وموثوقة</h2>
+          <p class="text-sm text-[#5C6155] mt-2" data-i18n="whySub">صُمّم JoyBoy ليمنحك وضوحاً في الاختيار، سهولة في الطلب، ومرونة في الاستلام داخل المملكة.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          <div class="bg-white/90 rounded-2xl p-5 border border-[#E2D9CB]">
+            <div class="w-10 h-10 rounded-full bg-[#E7ECE3] text-[#313D29] flex items-center justify-center mb-3">
+              <i data-lucide="truck" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-semibold text-[#252E1E] text-sm" data-i18n="trust1T">توصيل مرن بالسعودية</h3>
+            <p class="text-xs text-[#666B5F] mt-1 leading-relaxed" data-i18n="trust1D">اختر بين مندوب التوصيل لباب بيتك أو التسليم المباشر برسوم واضحة.</p>
+          </div>
+          <div class="bg-white/90 rounded-2xl p-5 border border-[#E2D9CB]">
+            <div class="w-10 h-10 rounded-full bg-[#E7ECE3] text-[#313D29] flex items-center justify-center mb-3">
+              <i data-lucide="banknote" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-semibold text-[#252E1E] text-sm" data-i18n="trust2T">الدفع عند الاستلام</h3>
+            <p class="text-xs text-[#666B5F] mt-1 leading-relaxed" data-i18n="trust2D">اطلب براحة بال وادفع عند استلام طلبك مباشرة بدون تعقيد.</p>
+          </div>
+          <div class="bg-white/90 rounded-2xl p-5 border border-[#E2D9CB]">
+            <div class="w-10 h-10 rounded-full bg-[#E7ECE3] text-[#313D29] flex items-center justify-center mb-3">
+              <i data-lucide="message-circle" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-semibold text-[#252E1E] text-sm" data-i18n="trust3T">إتمام فوري عبر واتساب</h3>
+            <p class="text-xs text-[#666B5F] mt-1 leading-relaxed" data-i18n="trust3D">ترسل سلتك وبياناتك برسالة منسّقة ومباشرة لتأكيد الطلب فوراً.</p>
+          </div>
+          <div class="bg-white/90 rounded-2xl p-5 border border-[#E2D9CB]">
+            <div class="w-10 h-10 rounded-full bg-[#E7ECE3] text-[#313D29] flex items-center justify-center mb-3">
+              <i data-lucide="languages" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-semibold text-[#252E1E] text-sm" data-i18n="trust4T">عربي وإنجليزي بسلاسة</h3>
+            <p class="text-xs text-[#666B5F] mt-1 leading-relaxed" data-i18n="trust4D">تبديل فوري بين اللغتين مع تعديل كامل لاتجاه الصفحة RTL وLTR.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Admin Dashboard View (Hidden unless authenticated) -->
+  <section id="adminView" class="hidden flex-1 bg-[#F4ECE1]/60 py-6 sm:py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+      <!-- Admin Header -->
+      <div class="bg-[#252E1E] text-[#FAF7F2] rounded-3xl p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4 shadow-md">
+        <div>
+          <div class="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-[#D8C5A8]">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+            <span data-i18n="adminBadge">لوحة الإدارة المحمية</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold mt-1" data-i18n="adminTitle">إدارة متجر JoyBoy</h2>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button id="adminBackStoreBtn" type="button" class="px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="store" class="w-4 h-4"></i>
+            <span data-i18n="backToStore">العودة للمتجر</span>
+          </button>
+          <button id="adminLogoutBtn" type="button" class="px-4 py-2 rounded-full bg-[#E9DCC9] hover:bg-white text-[#252E1E] text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+            <span data-i18n="logout">تسجيل خروج</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Admin Tabs -->
+      <div class="flex items-center gap-2 bg-white p-1.5 rounded-full border border-[#E2D9CB] w-fit max-w-full overflow-x-auto no-scrollbar">
+        <button data-admin-tab="products" type="button" class="admin-tab-btn px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors bg-[#313D29] text-white" data-i18n="tabProducts">المنتجات</button>
+        <button data-admin-tab="orders" type="button" class="admin-tab-btn px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors text-[#3F4E35] hover:bg-[#F4ECE1]" data-i18n="tabOrders">الطلبات</button>
+        <button data-admin-tab="settings" type="button" class="admin-tab-btn px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors text-[#3F4E35] hover:bg-[#F4ECE1]" data-i18n="tabSettings">الإعدادات</button>
+      </div>
+
+      <!-- Tab: Products -->
+      <div id="adminTabProducts" class="space-y-5">
+        <div id="adminProductKpis" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+
+        <div class="bg-white rounded-3xl border border-[#E2D9CB] p-4 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <h3 class="text-base sm:text-lg font-bold text-[#252E1E]" data-i18n="manageProductsHeading">كتالوج المنتجات</h3>
+            <button id="addProductBtn" type="button" class="px-4 py-2 rounded-full bg-[#313D29] hover:bg-[#252E1E] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span data-i18n="addProduct">إضافة منتج</span>
+            </button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead>
+                <tr class="border-b border-[#EFE7DB] text-[#666B5F] text-xs">
+                  <th class="text-start py-3 px-2 font-semibold" data-i18n="thProduct">المنتج</th>
+                  <th class="text-start py-3 px-2 font-semibold" data-i18n="thCategory">الفئة</th>
+                  <th class="text-start py-3 px-2 font-semibold" data-i18n="thPrice">السعر</th>
+                  <th class="text-start py-3 px-2 font-semibold" data-i18n="thStock">التوفر</th>
+                  <th class="text-start py-3 px-2 font-semibold" data-i18n="thVisible">الظهور</th>
+                  <th class="text-end py-3 px-2 font-semibold" data-i18n="thActions">إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="adminProductsTableBody" class="divide-y divide-[#F4ECE1]"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Orders -->
+      <div id="adminTabOrders" class="hidden space-y-5">
+        <div id="adminOrderKpis" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+
+        <div class="bg-white rounded-3xl border border-[#E2D9CB] p-4 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <h3 class="text-base sm:text-lg font-bold text-[#252E1E]" data-i18n="ordersLogHeading">سجل الطلبات المرسلة عبر واتساب</h3>
+            <span class="text-xs text-[#666B5F]" data-i18n="ordersStoredNote">محفوظ محلياً في المتصفح</span>
+          </div>
+          <div id="adminOrdersList" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- Tab: Settings -->
+      <div id="adminTabSettings" class="hidden">
+        <form id="settingsForm" class="bg-white rounded-3xl border border-[#E2D9CB] p-5 sm:p-7 max-w-2xl space-y-5">
+          <div>
+            <h3 class="text-lg font-bold text-[#252E1E]" data-i18n="settingsHeading">إعدادات المتجر والتوصيل</h3>
+            <p class="text-xs text-[#666B5F] mt-1" data-i18n="settingsSub">عدّل رسوم التوصيل ورقم واتساب وكلمة المرور مباشرة بدون تعديل الكود.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="block">
+              <span class="text-xs font-semibold text-[#3F4E35]" data-i18n="setCourierFee">رسوم المندوب داخل السعودية (ر.س)</span>
+              <input id="setCourierFee" type="number" min="0" step="1" class="mt-1.5 w-full px-4 py-2.5 rounded-xl bg-[#FAF7F2] border border-[#E2D9CB] focus:border-[#3F4E35] focus:bg-white focus:outline-none text-sm" required />
+            </label>
+            <label class="block">
+              <span class="text-xs font-semibold text-[#3F4E35]" data-i18n="setPickupFee">رسوم التسليم المباشر (ر.س)</span>
+              <input id="setPickupFee" type="number" min="0" step="1" class="mt-1.5 w-full px-4 py-2.5 rounded-xl bg-[#FAF7F2] border border-[#E2D9CB] focus:border-[#3F4E35] focus:bg-white focus:outline-none text-sm" required />
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="block">
+              <span class="text-xs font-semibold text-[#3F4E35]" data-i18n="setWhatsapp">رقم واتساب لاستقبال الطلبات</span>
+              <input id="setWhatsapp" type="text" dir="ltr" class="mt-1.5 w-full px-4 py-2.5 rounded-xl bg-[#FAF7F2] border border-[#E2D9CB] focus:border-[#3F4E35] focus:bg-white focus:outline-none text-sm" placeholder="0570896793" required />
+            </label>
+            <label class="block">
+              <span class="text-xs font-semibold text-[#3F4E35]" data-i18n="setAdminPass">كلمة مرور لوحة الإدارة</span>
+              <input id="setAdminPass" type="text" dir="ltr" class="mt-1.5 w-full px-4 py-2.5 rounded-xl bg-[#FAF7F2] border border-[#E2D9CB] focus:border-[#3F4E35] focus:bg-white focus:outline-none text-sm" required />
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="block">
+              <span class="text-xs font-semibold text-[#3F4E35]" data-i18n="setAnnounceAr">شريط الإعلان (عربي)</span>
+              <input id="setAnnounceAr" type="text" class="mt-1.5 w-full px-4 py-2.5 rounded-xl bg-[#FAF7F2] border border-[#E2D9CB] focus:border-[#3F4E35] focus:bg-white focus:outline-none text-sm" />
+            </label>
+            <label class="block">
+              <span class="text-xs font-semibold text-[#3F4E35]" data-i18n="setAnnounceEn">شريط الإعلان (إنجليزي)</span>
+              <input id="setAnnounceEn" type="text" dir="ltr" class="mt-1.5 w-full px-4 py-2.5 rounded-xl bg-[#FAF7F2] border border-[#E2D9CB] focus:border-[#3F4E35] focus:bg-white focus:outline-none text-sm" />
+            </label>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-[#F2F5EF] border border-[#DCE4D6] space-y-2">
+            <label class="block">
+              <span class="text-xs font-bold text-[#252E1E]" data-i18n="setAiKeyLabel">مفتاح Gemini API اختياري للذكاء السحابي</span>
+              <input id="setAiKey" type="password" dir="ltr" placeholder="AIza... (اختياري)" class="mt-1.5 w-full px-4 py-2 rounded-xl bg-white border border-[#C9D6C0] focus:border-[#313D29] focus:outline-none text-xs" />
+            </label>
+            <p class="text-[11px] text-[#556649]" data-i18n="setAiKeyHint">إذا تركته فارغاً أو انتهت الحصة أو انقطع الإنترنت، يعمل المساعد بالمحرك المحلي المجاني داخل التطبيق تلقائياً بدون أي أعطال.</p>
+          </div>
+
+          <div class="flex items-center gap-3 pt-2">
+            <button type="submit" class="px-6 py-2.5 rounded-full bg-[#313D29] hover:bg-[#252E1E] text-white text-sm font-semibold transition-colors" data-i18n="saveSettings">حفظ الإعدادات</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-[#252E1E] text-[#E9DCC9] mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+      <div>
+        <div class="font-brand text-3xl font-bold text-white">JoyBoy</div>
+        <p class="text-xs text-[#C7BEA9] mt-2 leading-relaxed max-w-xs" data-i18n="footerDesc">متجر إلكتروني متعدد الفئات بطابع هادئ وفخم، يجمع لك الأناقة اليومية مع توصيل مريح داخل المملكة العربية السعودية.</p>
+      </div>
+      <div class="space-y-2 text-xs">
+        <div class="font-semibold text-white mb-3" data-i18n="footerLinksTitle">روابط سريعة</div>
+        <a href="#catalog" class="block text-[#C7BEA9] hover:text-white transition-colors" data-i18n="navCatalog">المتجر</a>
+        <a href="#categoriesStrip" class="block text-[#C7BEA9] hover:text-white transition-colors" data-i18n="navCategories">التصنيفات</a>
+        <button id="footerAdminBtn" type="button" class="block text-[#C7BEA9] hover:text-white transition-colors" data-i18n="adminEntryLabel">لوحة الإدارة</button>
+      </div>
+      <div class="space-y-2 text-xs">
+        <div class="font-semibold text-white mb-3" data-i18n="footerContactTitle">الطلبات والتواصل</div>
+        <a id="footerWaLink" href="https://wa.me/966570896793" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#3F4E35] hover:bg-[#556649] text-white transition-colors">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span dir="ltr">+966 570 896 793</span>
+        </a>
+        <p class="text-[#C7BEA9] pt-1" data-i18n="footerPayNote">الدفع عند الاستلام · مندوب توصيل أو تسليم مباشر</p>
+      </div>
+    </div>
+    <div class="border-t border-white/10 py-4 px-4 text-center text-[11px] text-[#ABA493]">
+      © <span id="yearSpan"></span> JoyBoy — <span data-i18n="copyright">جميع الحقوق محفوظة</span>
+    </div>
+  </footer>
+
+  <!-- Cart Slide-Over Drawer -->
+  <div id="cartBackdrop" class="drawer-backdrop fixed inset-0 z-40 bg-[#252E1E]/45 backdrop-blur-[2px]">
+    <div id="cartDrawer" class="drawer-panel fixed top-0 bottom-0 end-0 w-full max-w-md bg-[#FAF7F2] shadow-2xl flex flex-col">
+      <!-- Drawer Header -->
+      <div class="px-5 py-4 bg-white border-b border-[#E2D9CB] flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="shopping-bag" class="w-5 h-5 text-[#313D29]"></i>
+          <h2 class="text-base font-bold text-[#252E1E]" data-i18n="cartTitle">سلة المشتريات</h2>
+          <span id="drawerCartCount" class="px-2 py-0.5 rounded-full bg-[#E7ECE3] text-[#313D29] text-xs font-semibold">0</span>
+        </div>
+        <button id="cartCloseBtn" type="button" class="p-2 rounded-full hover:bg-[#F4ECE1] text-[#3F4E35]" aria-label="إغلاق">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Drawer Body (Scrollable) -->
+      <div class="flex-1 overflow-y-auto p-5 space-y-5">
+        <div id="cartEmptyMsg" class="text-center py-12 bg-white rounded-2xl border border-[#E2D9CB]">
+          <div class="w-12 h-12 rounded-full bg-[#F4ECE1] text-[#3F4E35] mx-auto flex items-center justify-center mb-3">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+          </div>
+          <p class="text-sm font-semibold text-[#252E1E]" data-i18n="cartEmptyTitle">السلة فارغة حالياً</p>
+          <p class="text-xs text-[#666B5F] mt-1" data-i18n="cartEmptyDesc">أضف منتجاتك المفضلة لإتمام الطلب عبر واتساب</p>
+        </div>
+
+        <div id="cartItemsList" class="space-y-3"></div>
+
+        <!-- Customer Checkout Form -->
+        <div id="checkoutFormWrap" class="hidden bg-white rounded-2xl border border-[#E2D9CB] p-4 space-y-3.5">
+          <h3 class="text-sm font-bold text-[#252E1E] border-b border-[#EFE7DB] pb-2.5" data-i18n="checkoutTitle">بيانات العميل والتوصيل</h3>
+
+          <label class="block">
+            <span class="text-xs font-medium text-[#3F4E35]" data-i18n="custName">الاسم الكامل *</span>
+            <input id="custName" type="text" class="mt-1 w-full px-3.5 py-2 rounded-xl bg-[#FAF7F2] border border-[#E2D9CB] focus:border-[#3F4E35] focus:bg-white focus:outline-none text-sm" placeholder="مثال: عبدالله السبيعي" />
+          </label>
+
+          <label class="block">
+            <span class="text-xs font-medium text-[#3F4E35]" data-i18n="custPhone">رقم الجوال *</span>
+            <input id="custPhone" type="tel" dir="ltr" class="mt-1 w-full px-3.5 py-2 rounded-xl bg-[#FAF7F2] border border-[#E2D9CB] focus:border-[#3F4E35] focus:bg-white focus:outline-none text-sm" placeholder="05XXXXXXXX" />
+          </label>
+
+          <label class="block">
+            <span class="text-xs font-medium text-[#3F4E35]" data-i18n="custCity">المدينة / الحي (داخل السعودية) *</span>
+            <input id="custCity" list="saCitiesList" type="text" class="mt-1 w-full px-3.5 py-2 rounded-xl bg-[#FAF7F2] border border-[#E2D9CB] focus:border-[#3F4E35] focus:bg-white focus:outline-none text-sm" placeholder="الدمام - الشاطئ / الرياض..." />
+            <datalist id="saCitiesList">
+              <option value="الرياض"></option>
+              <option value="جدة"></option>
+              <option value="الدمام"></option>
+              <option value="الخبر"></option>
+              <option value="الظهران"></option>
+              <option value="مكة المكرمة"></option>
+              <option value="المدينة المنورة"></option>
+              <option value="الطائف"></option>
+              <option value="أبها"></option>
+              <option value="تبوك"></option>
+              <option value="القصيم - بريدة"></option>
+              <option value="الأحساء"></option>
+            </datalist>
+          </label>
+
+          <label class="block">
+            <span class="text-xs font-medium text-[#3F4E35]" data-i18n="custAddress">العنوان المختصر / ملاحظة</span>
+            <input id="custAddress" type="text" class="mt-1 w-full px-3.5 py-2 rounded-xl bg-[#FAF7F2] border border-[#E2D9CB] focus:border-[#3F4E35] focus:bg-white focus:outline-none text-sm" placeholder="الشارع أو المعلم القريب" />
+          </label>
+
+          <!-- Delivery Method -->
+          <div>
+            <span class="text-xs font-medium text-[#3F4E35] block mb-1.5" data-i18n="deliveryMethod">طريقة الاستلام</span>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="cursor-pointer">
+                <input type="radio" name="deliveryMethod" value="courier" class="sr-only peer" checked />
+                <div class="p-2.5 rounded-xl border border-[#E2D9CB] bg-[#FAF7F2] peer-checked:bg-[#E7ECE3] peer-checked:border-[#313D29] text-center transition-colors">
+                  <div class="text-xs font-bold text-[#252E1E]" data-i18n="optCourier">مندوب توصيل</div>
+                  <div id="optCourierPrice" class="text-[11px] text-[#556649] mt-0.5">25 ر.س</div>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="deliveryMethod" value="pickup" class="sr-only peer" />
+                <div class="p-2.5 rounded-xl border border-[#E2D9CB] bg-[#FAF7F2] peer-checked:bg-[#E7ECE3] peer-checked:border-[#313D29] text-center transition-colors">
+                  <div class="text-xs font-bold text-[#252E1E]" data-i18n="optPickup">تسليم مباشر</div>
+                  <div id="optPickupPrice" class="text-[11px] text-[#556649] mt-0.5">مجاني</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Payment Method -->
+          <div class="flex items-center justify-between px-3 py-2.5 rounded-xl bg-[#F2F5EF] border border-[#DCE4D6]">
+            <div class="flex items-center gap-2">
+              <i data-lucide="banknote" class="w-4 h-4 text-[#313D29]"></i>
+              <span class="text-xs font-semibold text-[#252E1E]" data-i18n="paymentCod">الدفع عند الاستلام</span>
+            </div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#313D29] text-white" data-i18n="heroActive">مفعّل</span>
+          </div>
+
+          <p id="checkoutError" class="hidden text-xs text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2"></p>
+        </div>
+      </div>
+
+      <!-- Drawer Footer Summary -->
+      <div id="cartFooter" class="hidden p-5 bg-white border-t border-[#E2D9CB] space-y-3">
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between text-[#5C6155]">
+            <span data-i18n="subtotal">المجموع الفرعي</span>
+            <span id="cartSubtotal" class="font-medium text-[#252E1E]">0 ر.س</span>
+          </div>
+          <div class="flex justify-between text-[#5C6155]">
+            <span data-i18n="deliveryFee">رسوم التوصيل</span>
+            <span id="cartDeliveryFee" class="font-medium text-[#252E1E]">0 ر.س</span>
+          </div>
+          <div class="flex justify-between text-base font-bold text-[#252E1E] pt-2 border-t border-[#EFE7DB]">
+            <span data-i18n="grandTotal">الإجمالي النهائي</span>
+            <span id="cartGrandTotal">0 ر.س</span>
+          </div>
+        </div>
+        <button id="whatsappOrderBtn" type="button" class="w-full py-3 rounded-full bg-[#313D29] hover:bg-[#252E1E] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 shadow-sm transition-colors">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span data-i18n="waCheckoutBtn">إتمام الطلب عبر واتساب</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Detail Modal -->
+  <div id="productModal" class="modal-backdrop fixed inset-0 z-50 bg-[#252E1E]/50 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="modal-box bg-white rounded-3xl border border-[#E2D9CB] shadow-2xl max-w-2xl w-full overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-[#EFE7DB]">
+        <span id="pmCategory" class="text-xs font-semibold text-[#3F4E35] bg-[#E7ECE3] px-3 py-1 rounded-full"></span>
+        <button id="pmCloseBtn" type="button" class="p-1.5 rounded-full hover:bg-[#F4ECE1] text-[#3F4E35]" aria-label="إغلاق">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="overflow-y-auto p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
+        <div id="pmMedia" class="rounded-2xl overflow-hidden bg-[#F4ECE1] aspect-[4/3] flex items-center justify-center border border-[#E9DCC9]"></div>
+        <div class="space-y-4">
+          <div>
+            <h3 id="pmTitle" class="text-xl font-bold text-[#252E1E] leading-snug"></h3>
+            <div class="flex items-center gap-3 mt-2">
+              <span id="pmPrice" class="text-2xl font-bold text-[#313D29]"></span>
+              <span id="pmStockBadge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full"></span>
+            </div>
+            <div id="pmRating" class="flex items-center gap-1 text-xs text-[#666B5F] mt-2"></div>
+          </div>
+          <p id="pmDesc" class="text-sm text-[#555A4F] leading-relaxed"></p>
+          <div class="flex items-center gap-3 pt-2">
+            <div class="inline-flex items-center rounded-full border border-[#D8C5A8] bg-[#FAF7F2]">
+              <button id="pmQtyMinus" type="button" class="w-9 h-9 flex items-center justify-center text-[#252E1E] font-bold hover:bg-[#E9DCC9] rounded-full transition-colors">−</button>
+              <span id="pmQtyVal" class="w-8 text-center text-sm font-semibold">1</span>
+              <button id="pmQtyPlus" type="button" class="w-9 h-9 flex items-center justify-center text-[#252E1E] font-bold hover:bg-[#E9DCC9] rounded-full transition-colors">+</button>
+            </div>
+            <button id="pmAddBtn" type="button" class="flex-1 py-2.5 px-5 rounded-full bg-[#313D29] hover:bg-[#252E1E] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+              <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+              <span data-i18n="addToCart">أضف للسلة</span>
+            </button>
+          </div>
+          <button id="pmWaBtn" type="button" class="w-full py-2.5 px-5 rounded-full bg-[#E7ECE3] hover:bg-[#D5E0CE] text-[#252E1E] border border-[#C9D6C0] text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span data-i18n="waProductBtn">اطلب هذا المنتج عبر واتساب</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Confirmation Modal -->
+  <div id="orderConfirmModal" class="modal-backdrop fixed inset-0 z-50 bg-[#252E1E]/55 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="modal-box bg-white rounded-3xl border border-[#E2D9CB] shadow-2xl max-w-lg w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-10 h-10 rounded-full bg-[#E7ECE3] text-[#313D29] flex items-center justify-center">
+            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+          </span>
+          <div>
+            <h3 class="text-base font-bold text-[#252E1E]" data-i18n="orderReadyTitle">تم تجهيز طلبك!</h3>
+            <p id="orderRefText" class="text-xs text-[#666B5F]"></p>
+          </div>
+        </div>
+        <button id="ocCloseBtn" type="button" class="p-1.5 rounded-full hover:bg-[#F4ECE1] text-[#3F4E35]">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <pre id="orderMessagePreview" class="whitespace-pre-wrap text-xs sm:text-[13px] leading-relaxed bg-[#FAF7F2] border border-[#E2D9CB] rounded-2xl p-4 text-[#252E1E] font-sans"></pre>
+      <p id="ocKeptHint" class="hidden text-[11px] text-[#556649] bg-[#F2F5EF] border border-[#DCE4D6] rounded-xl px-3 py-2" data-i18n="cartKeptHint">تم الاحتفاظ بالسلة احتياطياً حتى تتأكد من إرسال الرسالة في واتساب.</p>
+
+      <div class="flex flex-wrap gap-2.5 pt-1">
+        <a id="ocWhatsappLink" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[180px] py-2.5 px-5 rounded-full bg-[#313D29] hover:bg-[#252E1E] text-white text-sm font-semibold inline-flex items-center justify-center gap-2">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span data-i18n="openWhatsapp">فتح في واتساب</span>
+        </a>
+        <button id="ocCopyBtn" type="button" class="py-2.5 px-4 rounded-full bg-[#F4ECE1] hover:bg-[#E9DCC9] text-[#252E1E] text-sm font-medium inline-flex items-center gap-1.5">
+          <i data-lucide="copy" class="w-4 h-4"></i>
+          <span data-i18n="copyMessage">نسخ الرسالة</span>
+        </button>
+      </div>
+      <button id="ocClearCartBtn" type="button" class="hidden w-full py-2 rounded-full border border-[#D8C5A8] text-xs font-semibold text-[#3F4E35] hover:bg-[#F4ECE1] transition-colors" data-i18n="clearCartAfterOrder">تم الإرسال · تفريغ السلة</button>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div id="adminLoginModal" class="modal-backdrop fixed inset-0 z-50 bg-[#252E1E]/55 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <form id="adminLoginForm" class="modal-box bg-white rounded-3xl border border-[#E2D9CB] shadow-2xl max-w-sm w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-full bg-[#313D29] text-[#FAF7F2] flex items-center justify-center">
+            <i data-lucide="lock" class="w-4 h-4"></i>
+          </span>
+          <h3 class="text-base font-bold text-[#252E1E]" data-i18n="adminLoginTitle">دخول لوحة الإدارة</h3>
+        </div>
+        <button id="alCloseBtn" type="button" class="p-1.5 rounded-full hover:bg-[#F4ECE1] text-[#3F4E35]">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <p class="text-xs text-[#666B5F]" data-i18n="adminLoginSub">هذه الصفحة معزولة بكلمة مرور لإدارة المنتجات والطلبات والإعدادات.</p>
+      <label class="block">
+        <span class="text-xs font-semibold text-[#3F4E35]" data-i18n="adminPassLabel">كلمة المرور</span>
+        <input id="adminPassInput" type="password" dir="ltr" autocomplete="current-password" class="mt-1.5 w-full px-4 py-2.5 rounded-xl bg-[#FAF7F2] border border-[#E2D9CB] focus:border-[#3F4E35] focus:bg-white focus:outline-none text-sm" placeholder="••••••••" required />
+      </label>
+      <p id="adminLoginError" class="hidden text-xs text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2"></p>
+      <button type="submit" class="w-full py-2.5 rounded-full bg-[#313D29] hover:bg-[#252E1E] text-white text-sm font-semibold transition-colors" data-i18n="adminEnter">دخول</button>
+    </form>
+  </div>
+
+  <!-- Admin Product Add/Edit Modal -->
+  <div id="prodEditModal" class="modal-backdrop fixed inset-0 z-50 bg-[#252E1E]/55 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <form id="prodEditForm" class="modal-box bg-white rounded-3xl border border-[#E2D9CB] shadow-2xl max-w-xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b border-[#EFE7DB] flex items-center justify-between">
+        <h3 id="prodEditTitle" class="text-base font-bold text-[#252E1E]">إضافة منتج</h3>
+        <button id="peCloseBtn" type="button" class="p-1.5 rounded-full hover:bg-[#F4ECE1] text-[#3F4E35]">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="overflow-y-auto p-6 space-y-4">
+        <input id="peId" type="hidden" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <label class="block">
+            <span class="text-xs font-semibold text-[#3F4E35]" data-i18n="peNameAr">الاسم (عربي) *</span>
+            <input id="peNameAr" type="text" class="mt-1 w-full px-3.5 py-2 rounded-xl bg-[#FAF7F2] border border-[#E2D9CB] text-sm" required />
+          </label>
+          <label class="block">
+            <span class="text-xs font-semibold text-[#3F4E35]" data-i18n="peNameEn">Name (English) *</span>
+            <input id="peNameEn" type="text" dir="ltr" class="mt-1 w-full px-3.5 py-2 rounded-xl bg-[#FAF7F2] border border-[#E2D9CB] text-sm" required />
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <label class="block">
+            <span class="text-xs font-semibold text-[#3F4E35]" data-i18n="peCategory">الفئة *</span>
+            <select id="peCategory" class="mt-1 w-full px-3.5 py-2 rounded-xl bg-[#FAF7F2] border border-[#E2D9CB] text-sm" required></select>
+          </label>
+          <label class="block">
+            <span class="text-xs font-semibold text-[#3F4E35]" data-i18n="pePrice">السعر (ر.س) *</span>
+            <input id="pePrice" type="number" min="1" step="0.5" class="mt-1 w-full px-3.5 py-2 rounded-xl bg-[#FAF7F2] border border-[#E2D9CB] text-sm" required />
+          </label>
+        </div>
+
+        <label class="block">
+          <span class="text-xs font-semibold text-[#3F4E35]" data-i18n="peDescAr">الوصف (عربي)</span>
+          <textarea id="peDescAr" rows="2" class="mt-1 w-full px-3.5 py-2 rounded-xl bg-[#FAF7F2] border border-[#E2D9CB] text-sm"></textarea>
+        </label>
+        <label class="block">
+          <span class="text-xs font-semibold text-[#3F4E35]" data-i18n="peDescEn">Description (English)</span>
+          <textarea id="peDescEn" rows="2" dir="ltr" class="mt-1 w-full px-3.5 py-2 rounded-xl bg-[#FAF7F2] border border-[#E2D9CB] text-sm"></textarea>
+        </label>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <label class="block">
+            <span class="text-xs font-semibold text-[#3F4E35]" data-i18n="peImageUrl">رابط صورة (اختياري)</span>
+            <input id="peImageUrl" type="url" dir="ltr" placeholder="https://..." class="mt-1 w-full px-3.5 py-2 rounded-xl bg-[#FAF7F2] border border-[#E2D9CB] text-sm" />
+          </label>
+          <label class="block">
+            <span class="text-xs font-semibold text-[#3F4E35]" data-i18n="peImageUpload">أو رفع صورة من جهازك</span>
+            <input id="peImageUpload" type="file" accept="image/*" class="mt-1 w-full text-xs text-[#666B5F] file:me-2 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:bg-[#E7ECE3] file:text-[#313D29] file:font-semibold" />
+          </label>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-5 pt-1">
+          <label class="inline-flex items-center gap-2 text-sm text-[#252E1E] cursor-pointer">
+            <input id="peInStock" type="checkbox" class="w-4 h-4 accent-[#313D29]" checked />
+            <span data-i18n="peInStock">متوفر في المخزون</span>
+          </label>
+          <label class="inline-flex items-center gap-2 text-sm text-[#252E1E] cursor-pointer">
+            <input id="peActive" type="checkbox" class="w-4 h-4 accent-[#313D29]" checked />
+            <span data-i18n="peActive">ظاهر للعملاء</span>
+          </label>
+        </div>
+      </div>
+      <div class="px-6 py-4 bg-[#FAF7F2] border-t border-[#E2D9CB] flex justify-end gap-2.5">
+        <button id="peCancelBtn" type="button" class="px-4 py-2 rounded-full border border-[#D8C5A8] text-sm text-[#252E1E]" data-i18n="cancel">إلغاء</button>
+        <button type="submit" class="px-6 py-2 rounded-full bg-[#313D29] hover:bg-[#252E1E] text-white text-sm font-semibold" data-i18n="saveProduct">حفظ المنتج</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- JoyBoy Smart AI Assistant (FAB + Panel) -->
+  <button
+    id="aiFabBtn"
+    type="button"
+    aria-label="مساعد JoyBoy الذكي"
+    class="fixed bottom-5 end-5 z-40 h-12 sm:h-13 px-4 sm:px-5 rounded-full bg-[#313D29] hover:bg-[#252E1E] text-[#FAF7F2] shadow-[0_14px_32px_-8px_rgba(37,46,30,0.45)] border border-[#D8C5A8]/40 inline-flex items-center gap-2 transition-transform hover:scale-105"
+  >
+    <i data-lucide="sparkles" class="w-4 h-4 text-[#E9DCC9]"></i>
+    <span class="text-xs sm:text-sm font-semibold" data-i18n="aiFabLabel">مساعد JoyBoy</span>
+  </button>
+
+  <div id="aiChatPanel" class="hidden fixed bottom-20 end-4 sm:end-5 z-40 w-[calc(100vw-2rem)] max-w-sm bg-white rounded-3xl border border-[#D8C5A8] shadow-[0_24px_60px_-18px_rgba(37,46,30,0.32)] overflow-hidden flex flex-col max-h-[72vh]">
+    <div class="px-4 py-3.5 bg-[#252E1E] text-[#FAF7F2] flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-full bg-[#3F4E35] text-[#E9DCC9] flex items-center justify-center">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+        </span>
+        <div>
+          <div class="text-sm font-bold leading-tight" data-i18n="aiTitle">مساعد JoyBoy الذكي</div>
+          <div id="aiModeBadge" class="text-[10px] text-[#D8C5A8]" data-i18n="aiModeLocal">محرك محلي مجاني · يعمل بدون إنترنت</div>
+        </div>
+      </div>
+      <button id="aiCloseBtn" type="button" class="p-1.5 rounded-full hover:bg-white/15 text-[#FAF7F2]" aria-label="إغلاق">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <div id="aiMessages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-[#FAF7F2]"></div>
+
+    <div id="aiQuickChips" class="px-3 py-2 bg-white border-t border-[#EFE7DB] flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+
+    <form id="aiForm" class="p-3 bg-white border-t border-[#EFE7DB] flex items-center gap-2">
+      <input
+        id="aiInput"
+        type="text"
+        class="flex-1 px-3.5 py-2 rounded-full bg-[#FAF7F2] border border-[#E2D9CB] focus:border-[#3F4E35] focus:bg-white focus:outline-none text-xs sm:text-sm text-[#252E1E]"
+        placeholder="اسأل عن منتج، هدية، ميزانية، أو التوصيل..."
+        autocomplete="off"
+      />
+      <button type="submit" class="w-9 h-9 rounded-full bg-[#313D29] hover:bg-[#252E1E] text-white inline-flex items-center justify-center shrink-0" aria-label="إرسال">
+        <i data-lucide="send" class="w-4 h-4"></i>
+      </button>
+    </form>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-5 start-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEYS = {
+        products: 'joyboy_products_v1',
+        cart: 'joyboy_cart_v1',
+        orders: 'joyboy_orders_v1',
+        settings: 'joyboy_settings_v1',
+        lang: 'joyboy_lang_v1'
+      };
+
+      const CATEGORIES = [
+        { id: 'fashion', ar: 'أزياء وموضة', en: 'Fashion', subAr: 'رجالي / نسائي / أطفال', subEn: 'Men / Women / Kids', icon: 'shirt' },
+        { id: 'electronics', ar: 'إلكترونيات', en: 'Electronics', subAr: 'سماعات، إكسسوارات، أجهزة', subEn: 'Audio, Accessories & Tech', icon: 'headphones' },
+        { id: 'perfumes', ar: 'عطور وعناية', en: 'Perfumes & Care', subAr: 'عطور، بشرة، شعر', subEn: 'Fragrance, Skin & Hair', icon: 'sparkles' },
+        { id: 'home', ar: 'منزل ومطبخ', en: 'Home & Kitchen', subAr: 'أدوات، ديكور، ضيافة', subEn: 'Decor, Coffee & Essentials', icon: 'home' },
+        { id: 'accessories', ar: 'إكسسوارات وساعات', en: 'Watches & Accessories', subAr: 'ساعات، شنط، محافظ', subEn: 'Watches, Bags & Wallets', icon: 'watch' }
+      ];
+
+      const DEFAULT_SETTINGS = {
+        courierFee: 25,
+        pickupFee: 0,
+        whatsapp: '0570896793',
+        adminPassword: 'joyboy123',
+        announceAr: 'توصيل سريع داخل المملكة العربية السعودية (مندوب / تسليم) · الدفع عند الاستلام متاح',
+        announceEn: 'Fast delivery across Saudi Arabia (Courier / Pickup) · Cash on Delivery available',
+        geminiApiKey: ''
+      };
+
+      const DEFAULT_PRODUCTS = [
+        {
+          id: 'p-1',
+          category: 'perfumes',
+          nameAr: 'عطر عود الزيتون — Eau de Parfum',
+          nameEn: 'Olive Oud — Eau de Parfum',
+          descAr: 'تركيبة هادئة تجمع نفحات أوراق الزيتون مع العنبر الدافئ وخشب العود الأبيض لثبات يدوم طويلاً.',
+          descEn: 'A calm niche composition blending olive leaf notes with warm amber and soft white oud for lasting presence.',
+          price: 320,
+          rating: 4.9,
+          art: 'perfume',
+          badgeAr: 'الأكثر مبيعاً',
+          badgeEn: 'Bestseller',
+          imageUrl: '',
+          inStock: true,
+          active: true
+        },
+        {
+          id: 'p-2',
+          category: 'accessories',
+          nameAr: 'ساعة كلاسيكية بسوار جلد زيتوني',
+          nameEn: 'Classic Olive-Strap Watch',
+          descAr: 'هيكل ستانلس مصقول بلون ذهبي مطفأ وميناء أبيض نقي مع سوار جلد طبيعي زيتوني مريح.',
+          descEn: 'Brushed champagne-gold stainless case, clean ivory dial, and supple dark olive leather strap.',
+          price: 580,
+          rating: 4.8,
+          art: 'watch',
+          badgeAr: 'جديد',
+          badgeEn: 'New',
+          imageUrl: '',
+          inStock: true,
+          active: true
+        },
+        {
+          id: 'p-3',
+          category: 'electronics',
+          nameAr: 'سماعات لاسلكية عازلة للضوضاء',
+          nameEn: 'Minimal ANC Wireless Headphones',
+          descAr: 'تصميم خفيف بلون بيج دافئ وتفاصيل زيتونية، عزل ذكي للضوضاء وبطارية تصل حتى 40 ساعة.',
+          descEn: 'Featherlight warm-beige design with olive accents, active noise cancellation, and 40-hour battery life.',
+          price: 490,
+          rating: 4.9,
+          art: 'headphones',
+          badgeAr: 'مختار لك',
+          badgeEn: 'Featured',
+          imageUrl: '',
+          inStock: true,
+          active: true
+        },
+        {
+          id: 'p-4',
+          category: 'fashion',
+          nameAr: 'بليزر كتان بيج فاخر',
+          nameEn: 'Tailored Beige Linen Blazer',
+          descAr: 'خامة كتان طبيعي باردة ومناسبة لأجواء المملكة مع قصة مريحة وأزرار مطفأة بلون زيتوني.',
+          descEn: 'Breathable natural linen cut in a relaxed silhouette with matte olive horn buttons.',
+          price: 340,
+          rating: 4.7,
+          art: 'blazer',
+          badgeAr: 'موسمي',
+          badgeEn: 'Seasonal',
+          imageUrl: '',
+          inStock: true,
+          active: true
+        },
+        {
+          id: 'p-5',
+          category: 'home',
+          nameAr: 'طقم قهوة مختصة سيراميك',
+          nameEn: 'Ceramic Pour-Over Coffee Set',
+          descAr: 'إبريق تقطير مع كوبين مصنوعين يدوياً بطلاء أبيض مطفأ وقاعدة خشب طبيعي.',
+          descEn: 'Hand-glazed matte white dripper and matching stoneware cups paired with a warm oak coaster.',
+          price: 210,
+          rating: 4.8,
+          art: 'coffee',
+          badgeAr: 'محدود',
+          badgeEn: 'Limited',
+          imageUrl: '',
+          inStock: true,
+          active: true
+        },
+        {
+          id: 'p-6',
+          category: 'accessories',
+          nameAr: 'محفظة جلد طبيعي نحيفة',
+          nameEn: 'Slim Natural Leather Cardholder',
+          descAr: 'تصميم رفيع يتسع لـ 6 بطاقات والأوراق النقدية بخياطة يدوية متينة بلون بيج رملي.',
+          descEn: 'Pocket-friendly sand-beige cardholder crafted from full-grain leather with clean tonal stitching.',
+          price: 130,
+          rating: 4.6,
+          art: 'wallet',
+          badgeAr: '',
+          badgeEn: '',
+          imageUrl: '',
+          inStock: true,
+          active: true
+        },
+        {
+          id: 'p-7',
+          category: 'electronics',
+          nameAr: 'مكبر صوت مكتبي مينيمال',
+          nameEn: 'Minimalist Desk Speaker',
+          descAr: 'صوت نقي ومتوازن مع غطاء قماشي بيج ومقبض تحكم معدني زيتوني.',
+          descEn: 'Warm balanced acoustics wrapped in woven linen fabric with a machined olive control dial.',
+          price: 275,
+          rating: 4.7,
+          art: 'speaker',
+          badgeAr: '',
+          badgeEn: '',
+          imageUrl: '',
+          inStock: true,
+          active: true
+        },
+        {
+          id: 'p-8',
+          category: 'fashion',
+          nameAr: 'قميص قطني أبيض أوفرسايز',
+          nameEn: 'Oversized White Cotton Shirt',
+          descAr: 'قطن عضوي ناعم بقصة أنيقة تناسب الإطلالات اليومية والرسمية الخفيفة.',
+          descEn: 'Crisp organic cotton shirt designed for effortless everyday and smart-casual layering.',
+          price: 185,
+          rating: 4.8,
+          art: 'shirt',
+          badgeAr: '',
+          badgeEn: '',
+          imageUrl: '',
+          inStock: true,
+          active: true
+        },
+        {
+          id: 'p-9',
+          category: 'perfumes',
+          nameAr: 'مجموعة عناية بالبشرة الطبيعية',
+          nameEn: 'Botanical Skincare Trio',
+          descAr: 'غسول لطيف، سيروم مرطب بخلاصة الزيتون، وكريم نهاري برائحة هادئة تناسب جميع أنواع البشرة.',
+          descEn: 'Gentle cleanser, olive-infused hydrating serum, and calm daily moisturizer for all skin types.',
+          price: 240,
+          rating: 4.9,
+          art: 'skincare',
+          badgeAr: 'عرض طقم',
+          badgeEn: 'Set Offer',
+          imageUrl: '',
+          inStock: true,
+          active: true
+        },
+        {
+          id: 'p-10',
+          category: 'home',
+          nameAr: 'مبخرة سيراميك عصرية مع صينية',
+          nameEn: 'Modern Ceramic Incense Burner',
+          descAr: 'قطعة ديكور أنيقة للضيافة اليومية باللون الأبيض العاجي مع صينية بيج متناسقة.',
+          descEn: 'Sculptural ivory ceramic burner paired with a matching warm travertine-toned tray.',
+          price: 155,
+          rating: 4.8,
+          art: 'burner',
+          badgeAr: 'الأكثر طلباً',
+          badgeEn: 'Popular',
+          imageUrl: '',
+          inStock: true,
+          active: true
+        },
+        {
+          id: 'p-11',
+          category: 'fashion',
+          nameAr: 'حقيبة توت قماشية زيتونية',
+          nameEn: 'Olive Canvas Tote Bag',
+          descAr: 'قماش كانفس سميك ومقاوم مع جيوب داخلية منظمة ومقابض جلدية مريحة.',
+          descEn: 'Heavyweight dark olive canvas tote with interior organizer pockets and smooth leather straps.',
+          price: 145,
+          rating: 4.7,
+          art: 'tote',
+          badgeAr: '',
+          badgeEn: '',
+          imageUrl: '',
+          inStock: true,
+          active: true
+        },
+        {
+          id: 'p-12',
+          category: 'electronics',
+          nameAr: 'شاحن لاسلكي مغناطيسي رخامي',
+          nameEn: 'Travertine Magnetic Charger',
+          descAr: 'شحن سريع 15 واط بقاعدة من الرخام البيج الطبيعي تضيف لمسة راقية لمكتبك.',
+          descEn: 'Fast 15W wireless charging pad crafted with a weighted warm travertine stone base.',
+          price: 165,
+          rating: 4.6,
+          art: 'charger',
+          badgeAr: '',
+          badgeEn: '',
+          imageUrl: '',
+          inStock: false,
+          active: true
+        }
+      ];
+
+      const I18N = {
+        ar: {
+          brandSub: 'متجر مختار',
+          navCatalog: 'المتجر',
+          navCategories: 'التصنيفات',
+          navAbout: 'لماذا JoyBoy',
+          cartBtn: 'السلة',
+          heroEyebrow: 'مجموعة مختارة بطابع هادئ وفخم',
+          heroTitle: 'تفاصيل يومية منتقاة<br class="hidden sm:block" /> بأناقة هادئة',
+          heroDesc: 'متجر JoyBoy يجمع لك الأزياء، الإلكترونيات، العطور، مستلزمات المنزل، والساعات في تجربة تسوّق مريحة وسريعة مع توصيل داخل السعودية وطلب مباشر عبر واتساب.',
+          heroCtaPrimary: 'تسوّق التشكيلة',
+          heroCtaSecondary: 'الطلب عبر واتساب',
+          heroCardTag1: 'إصدار موسمي',
+          heroCardLabel1: 'عطور وعناية',
+          heroCardName1: 'عطر عود الزيتون',
+          heroStatTop: 'داخل السعودية',
+          heroStatVal: 'مندوب أو تسليم مباشر',
+          heroActive: 'مفعّل',
+          heroPayTop: 'طريقة الدفع',
+          heroPayVal: 'الدفع عند الاستلام',
+          currency: 'ر.س',
+          free: 'مجاني',
+          categoriesHeading: 'تسوّق حسب الفئة',
+          categoriesSub: 'هيكل مبسّط يسهّل وصولك لما تحتاجه بسرعة',
+          viewAll: 'عرض الكل',
+          all: 'الكل',
+          searchPlaceholder: 'ابحث عن منتج، عطر، سماعة، ساعة...',
+          itemsLabel: 'منتج',
+          sortFeatured: 'الترتيب: المميزة',
+          sortPriceAsc: 'السعر: من الأقل للأعلى',
+          sortPriceDesc: 'السعر: من الأعلى للأقل',
+          sortRating: 'الأعلى تقييماً',
+          addToCart: 'أضف للسلة',
+          outOfStock: 'نفدت الكمية',
+          inStock: 'متوفر',
+          noResultsTitle: 'لا توجد منتجات مطابقة',
+          noResultsDesc: 'جرّب تعديل كلمة البحث أو اختيار فئة أخرى',
+          resetFilters: 'إعادة ضبط الفلاتر',
+          whyTitle: 'تجربة تسوّق هادئة وموثوقة',
+          whySub: 'صُمّم JoyBoy ليمنحك وضوحاً في الاختيار، سهولة في الطلب، ومرونة في الاستلام داخل المملكة.',
+          trust1T: 'توصيل مرن بالسعودية',
+          trust1D: 'اختر بين مندوب التوصيل لباب بيتك أو التسليم المباشر برسوم واضحة.',
+          trust2T: 'الدفع عند الاستلام',
+          trust2D: 'اطلب براحة بال وادفع عند استلام طلبك مباشرة بدون تعقيد.',
+          trust3T: 'إتمام فوري عبر واتساب',
+          trust3D: 'ترسل سلتك وبياناتك برسالة منسّقة ومباشرة لتأكيد الطلب فوراً.',
+          trust4T: 'عربي وإنجليزي بسلاسة',
+          trust4D: 'تبديل فوري بين اللغتين مع تعديل كامل لاتجاه الصفحة RTL وLTR.',
+          footerDesc: 'متجر إلكتروني متعدد الفئات بطابع هادئ وفخم، يجمع لك الأناقة اليومية مع توصيل مريح داخل المملكة العربية السعودية.',
+          footerLinksTitle: 'روابط سريعة',
+          adminEntryLabel: 'لوحة الإدارة',
+          footerContactTitle: 'الطلبات والتواصل',
+          footerPayNote: 'الدفع عند الاستلام · مندوب توصيل أو تسليم مباشر',
+          copyright: 'جميع الحقوق محفوظة',
+          cartTitle: 'سلة المشتريات',
+          cartEmptyTitle: 'السلة فارغة حالياً',
+          cartEmptyDesc: 'أضف منتجاتك المفضلة لإتمام الطلب عبر واتساب',
+          checkoutTitle: 'بيانات العميل والتوصيل',
+          custName: 'الاسم الكامل *',
+          custPhone: 'رقم الجوال *',
+          custCity: 'المدينة / الحي (داخل السعودية) *',
+          custAddress: 'العنوان المختصر / ملاحظة',
+          deliveryMethod: 'طريقة الاستلام',
+          optCourier: 'مندوب توصيل',
+          optPickup: 'تسليم مباشر',
+          paymentCod: 'الدفع عند الاستلام',
+          subtotal: 'المجموع الفرعي',
+          deliveryFee: 'رسوم التوصيل',
+          grandTotal: 'الإجمالي النهائي',
+          waCheckoutBtn: 'إتمام الطلب عبر واتساب',
+          orderReadyTitle: 'تم تجهيز طلبك!',
+          openWhatsapp: 'فتح في واتساب',
+          copyMessage: 'نسخ الرسالة',
+          adminLoginTitle: 'دخول لوحة الإدارة',
+          adminLoginSub: 'هذه الصفحة معزولة بكلمة مرور لإدارة المنتجات والطلبات والإعدادات.',
+          adminPassLabel: 'كلمة المرور',
+          adminEnter: 'دخول',
+          adminBadge: 'لوحة الإدارة المحمية',
+          adminTitle: 'إدارة متجر JoyBoy',
+          backToStore: 'العودة للمتجر',
+          logout: 'تسجيل خروج',
+          tabProducts: 'المنتجات',
+          tabOrders: 'الطلبات',
+          tabSettings: 'الإعدادات',
+          manageProductsHeading: 'كتالوج المنتجات',
+          addProduct: 'إضافة منتج',
+          editProduct: 'تعديل منتج',
+          thProduct: 'المنتج',
+          thCategory: 'الفئة',
+          thPrice: 'السعر',
+          thStock: 'التوفر',
+          thVisible: 'الظهور',
+          thActions: 'إجراءات',
+          ordersLogHeading: 'سجل الطلبات المرسلة عبر واتساب',
+          ordersStoredNote: 'محفوظ محلياً في المتصفح',
+          settingsHeading: 'إعدادات المتجر والتوصيل',
+          settingsSub: 'عدّل رسوم التوصيل ورقم واتساب وكلمة المرور مباشرة بدون تعديل الكود.',
+          setCourierFee: 'رسوم المندوب داخل السعودية (ر.س)',
+          setPickupFee: 'رسوم التسليم المباشر (ر.س)',
+          setWhatsapp: 'رقم واتساب لاستقبال الطلبات',
+          setAdminPass: 'كلمة مرور لوحة الإدارة',
+          setAnnounceAr: 'شريط الإعلان (عربي)',
+          setAnnounceEn: 'شريط الإعلان (إنجليزي)',
+          saveSettings: 'حفظ الإعدادات',
+          peNameAr: 'الاسم (عربي) *',
+          peNameEn: 'Name (English) *',
+          peCategory: 'الفئة *',
+          pePrice: 'السعر (ر.س) *',
+          peDescAr: 'الوصف (عربي)',
+          peDescEn: 'Description (English)',
+          peImageUrl: 'رابط صورة (اختياري)',
+          peImageUpload: 'أو رفع صورة من جهازك',
+          peInStock: 'متوفر في المخزون',
+          peActive: 'ظاهر للعملاء',
+          cancel: 'إلغاء',
+          saveProduct: 'حفظ المنتج',
+          statusNew: 'جديد',
+          statusShipping: 'قيد التوصيل',
+          statusDone: 'تم',
+          visibleOn: 'ظاهر',
+          visibleOff: 'مخفي',
+          noOrdersYet: 'لا توجد طلبات مسجلة بعد. عند إتمام أي طلب عبر واتساب سيظهر هنا تلقائياً.',
+          errFillRequired: 'يرجى إدخال الاسم الكامل، رقم الجوال، والمدينة قبل إتمام الطلب.',
+          errBadPass: 'كلمة المرور غير صحيحة، حاول مرة أخرى.',
+          toastAdded: 'تمت إضافة المنتج إلى السلة',
+          toastCopied: 'تم نسخ رسالة الطلب بنجاح',
+          toastCopiedForWa: 'تم نسخ تفاصيل الطلب تلقائياً — الصقها في واتساب إذا لم تظهر',
+          waDirectBtn: 'واتساب',
+          waProductBtn: 'اطلب هذا المنتج عبر واتساب',
+          clearCartAfterOrder: 'تم الإرسال · تفريغ السلة',
+          cartKeptHint: 'تم الاحتفاظ بالسلة احتياطياً حتى تتأكد من إرسال الرسالة في واتساب.',
+          aiFabLabel: 'مساعد JoyBoy',
+          aiTitle: 'مساعد JoyBoy الذكي',
+          aiModeLocal: 'محرك محلي مجاني · يعمل بدون إنترنت',
+          aiModeHybrid: 'ذكاء هجين · احتياطي محلي تلقائي',
+          aiPlaceholder: 'اسأل عن منتج، هدية، ميزانية، أو التوصيل...',
+          aiWelcome: 'أهلاً بك في JoyBoy! أقدر أرشّح لك منتجات حسب ميزانيتك أو الفئة، أو أجاوبك عن التوصيل والدفع عند الاستلام وأضيفها للسلة فوراً.',
+          setAiKeyLabel: 'مفتاح Gemini API اختياري للذكاء السحابي',
+          setAiKeyHint: 'إذا تركته فارغاً أو انتهت الحصة أو انقطع الإنترنت، يعمل المساعد بالمحرك المحلي المجاني داخل التطبيق تلقائياً بدون أي أعطال.',
+          toastSettingsSaved: 'تم حفظ الإعدادات وتحديث المتجر',
+          toastProductSaved: 'تم حفظ بيانات المنتج',
+          toastProductDeleted: 'تم حذف المنتج'
+        },
+        en: {
+          brandSub: 'Curated Store',
+          navCatalog: 'Shop',
+          navCategories: 'Categories',
+          navAbout: 'Why JoyBoy',
+          cartBtn: 'Cart',
+          heroEyebrow: 'Curated essentials in a calm luxury mood',
+          heroTitle: 'Everyday essentials,<br class="hidden sm:block" /> quietly refined',
+          heroDesc: 'JoyBoy brings fashion, electronics, fragrances, homeware, and watches together with smooth Saudi delivery and instant WhatsApp checkout.',
+          heroCtaPrimary: 'Shop Collection',
+          heroCtaSecondary: 'Order on WhatsApp',
+          heroCardTag1: 'Seasonal Edit',
+          heroCardLabel1: 'Perfumes & Care',
+          heroCardName1: 'Olive Oud EDP',
+          heroStatTop: 'Across Saudi Arabia',
+          heroStatVal: 'Courier or Direct Pickup',
+          heroActive: 'Active',
+          heroPayTop: 'Payment Method',
+          heroPayVal: 'Cash on Delivery',
+          currency: 'SAR',
+          free: 'Free',
+          categoriesHeading: 'Shop by Category',
+          categoriesSub: 'A simplified structure so you find what you need quickly',
+          viewAll: 'View all',
+          all: 'All',
+          searchPlaceholder: 'Search products, perfume, headphones, watch...',
+          itemsLabel: 'items',
+          sortFeatured: 'Sort: Featured',
+          sortPriceAsc: 'Price: Low to High',
+          sortPriceDesc: 'Price: High to Low',
+          sortRating: 'Top Rated',
+          addToCart: 'Add to Cart',
+          outOfStock: 'Out of Stock',
+          inStock: 'In Stock',
+          noResultsTitle: 'No matching products',
+          noResultsDesc: 'Try adjusting your search or choosing another category.',
+          resetFilters: 'Reset Filters',
+          whyTitle: 'A calm, reliable shopping experience',
+          whySub: 'Built to give you clarity, effortless ordering, and flexible delivery across Saudi Arabia.',
+          trust1T: 'Flexible KSA Delivery',
+          trust1D: 'Choose door-to-door courier delivery or direct handover with transparent fees.',
+          trust2T: 'Cash on Delivery',
+          trust2D: 'Order with confidence and pay upon receiving your items.',
+          trust3T: 'Instant WhatsApp Checkout',
+          trust3D: 'Send your formatted cart and address directly to confirm your order fast.',
+          trust4T: 'Seamless AR / EN Switch',
+          trust4D: 'Flip languages anytime with full RTL and LTR layout support.',
+          footerDesc: 'A calm, elevated multi-category store bringing everyday refinement with flexible delivery across Saudi Arabia.',
+          footerLinksTitle: 'Quick Links',
+          adminEntryLabel: 'Admin Panel',
+          footerContactTitle: 'Orders & Support',
+          footerPayNote: 'Cash on Delivery · Courier or Direct Pickup',
+          copyright: 'All rights reserved',
+          cartTitle: 'Shopping Cart',
+          cartEmptyTitle: 'Your cart is empty',
+          cartEmptyDesc: 'Add your favorite pieces to checkout via WhatsApp',
+          checkoutTitle: 'Customer & Delivery Details',
+          custName: 'Full Name *',
+          custPhone: 'Mobile Number *',
+          custCity: 'City / District (Saudi Arabia) *',
+          custAddress: 'Short Address / Note',
+          deliveryMethod: 'Delivery Method',
+          optCourier: 'Courier Delivery',
+          optPickup: 'Direct Pickup',
+          paymentCod: 'Cash on Delivery',
+          subtotal: 'Subtotal',
+          deliveryFee: 'Delivery Fee',
+          grandTotal: 'Grand Total',
+          waCheckoutBtn: 'Complete Order via WhatsApp',
+          orderReadyTitle: 'Your order is ready!',
+          openWhatsapp: 'Open in WhatsApp',
+          copyMessage: 'Copy Message',
+          adminLoginTitle: 'Admin Panel Sign In',
+          adminLoginSub: 'This area is password-protected to manage products, orders, and settings.',
+          adminPassLabel: 'Password',
+          adminEnter: 'Enter',
+          adminBadge: 'Protected Admin Panel',
+          adminTitle: 'JoyBoy Store Management',
+          backToStore: 'Back to Store',
+          logout: 'Sign Out',
+          tabProducts: 'Products',
+          tabOrders: 'Orders',
+          tabSettings: 'Settings',
+          manageProductsHeading: 'Product Catalog',
+          addProduct: 'Add Product',
+          editProduct: 'Edit Product',
+          thProduct: 'Product',
+          thCategory: 'Category',
+          thPrice: 'Price',
+          thStock: 'Stock',
+          thVisible: 'Visibility',
+          thActions: 'Actions',
+          ordersLogHeading: 'WhatsApp Orders Log',
+          ordersStoredNote: 'Saved locally in browser',
+          settingsHeading: 'Store & Delivery Settings',
+          settingsSub: 'Update delivery fees, WhatsApp number, and admin password without touching code.',
+          setCourierFee: 'Courier Fee in KSA (SAR)',
+          setPickupFee: 'Direct Pickup Fee (SAR)',
+          setWhatsapp: 'WhatsApp Order Number',
+          setAdminPass: 'Admin Password',
+          setAnnounceAr: 'Announcement Bar (Arabic)',
+          setAnnounceEn: 'Announcement Bar (English)',
+          saveSettings: 'Save Settings',
+          peNameAr: 'Name (Arabic) *',
+          peNameEn: 'Name (English) *',
+          peCategory: 'Category *',
+          pePrice: 'Price (SAR) *',
+          peDescAr: 'Description (Arabic)',
+          peDescEn: 'Description (English)',
+          peImageUrl: 'Image URL (optional)',
+          peImageUpload: 'Or upload an image',
+          peInStock: 'In stock',
+          peActive: 'Visible to shoppers',
+          cancel: 'Cancel',
+          saveProduct: 'Save Product',
+          statusNew: 'New',
+          statusShipping: 'Shipping',
+          statusDone: 'Delivered',
+          visibleOn: 'Visible',
+          visibleOff: 'Hidden',
+          noOrdersYet: 'No orders recorded yet. Orders sent via WhatsApp will appear here automatically.',
+          errFillRequired: 'Please enter your full name, phone number, and city before placing the order.',
+          errBadPass: 'Incorrect password. Please try again.',
+          toastAdded: 'Added to cart',
+          toastCopied: 'Order message copied',
+          toastCopiedForWa: 'Order details copied automatically — paste in WhatsApp if blank',
+          waDirectBtn: 'WhatsApp',
+          waProductBtn: 'Order this item on WhatsApp',
+          clearCartAfterOrder: 'Sent · Clear Cart',
+          cartKeptHint: 'Your cart is kept safe until you confirm sending in WhatsApp.',
+          aiFabLabel: 'JoyBoy AI',
+          aiTitle: 'JoyBoy Smart Assistant',
+          aiModeLocal: 'Free local engine · Works offline',
+          aiModeHybrid: 'Hybrid AI · Auto local fallback',
+          aiPlaceholder: 'Ask about products, gifts, budget, or delivery...',
+          aiWelcome: 'Welcome to JoyBoy! I can recommend items by budget or category, answer delivery & COD questions, and add products right to your cart.',
+          setAiKeyLabel: 'Optional Gemini API Key (Cloud AI)',
+          setAiKeyHint: 'If left blank, offline, or over quota, the assistant automatically falls back to the free built-in local engine with zero errors.',
+          toastSettingsSaved: 'Settings saved and applied',
+          toastProductSaved: 'Product saved',
+          toastProductDeleted: 'Product deleted'
+        }
+      };
+
+      // Safe localStorage wrapper
+      function readStore(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+      function writeStore(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (e) {
+          // Ignore quota or sandbox errors
+        }
+      }
+
+      // App State
+      let state = {
+        lang: readStore(STORAGE_KEYS.lang, 'ar'),
+        products: readStore(STORAGE_KEYS.products, DEFAULT_PRODUCTS),
+        cart: readStore(STORAGE_KEYS.cart, []),
+        orders: readStore(STORAGE_KEYS.orders, []),
+        settings: Object.assign({}, DEFAULT_SETTINGS, readStore(STORAGE_KEYS.settings, {})),
+        activeCategory: 'all',
+        searchQuery: '',
+        sortBy: 'featured',
+        deliveryMethod: 'courier',
+        isAdminAuth: false,
+        adminTab: 'products',
+        activeModalProductId: null,
+        activeModalQty: 1,
+        uploadedImageData: ''
+      };
+
+      function t(key) {
+        return (I18N[state.lang] && I18N[state.lang][key]) || I18N.ar[key] || key;
+      }
+
+      function normalizeWaNumber(raw) {
+        let digits = String(raw || '0570896793').replace(/\D/g, '');
+        if (digits.startsWith('05')) return '966' + digits.slice(1);
+        if (digits.startsWith('5') && digits.length === 9) return '966' + digits;
+        if (digits.startsWith('00')) digits = digits.slice(2);
+        return digits || '966570896793';
+      }
+
+      // Use api.whatsapp.com/send to prevent wa.me 302 redirects from stripping Arabic ?text parameters
+      function buildWhatsappUrl(message) {
+        const phone = normalizeWaNumber(state.settings.whatsapp);
+        return `https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(message)}`;
+      }
+
+      function copyTextSilently(text, toastMsg) {
+        const done = () => { if (toastMsg) showToast(toastMsg); };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(() => {
+            fallbackCopy(text, toastMsg);
+          });
+        } else {
+          fallbackCopy(text, toastMsg);
+        }
+      }
+
+      function formatPrice(amount) {
+        const n = Number(amount) || 0;
+        const formatted = Number.isInteger(n) ? n.toString() : n.toFixed(2);
+        return `${formatted} ${t('currency')}`;
+      }
+
+      function getCategoryLabel(catId) {
+        const cat = CATEGORIES.find(c => c.id === catId);
+        if (!cat) return catId;
+        return state.lang === 'ar' ? cat.ar : cat.en;
+      }
+
+      // Bespoke minimalist editorial SVG illustrations (warm beige, ivory white, dark olive)
+      function getProductArtSVG(artKey) {
+        const svgs = {
+          perfume: `<svg viewBox="0 0 240 180" class="w-full h-full"><rect width="240" height="180" fill="#F2E9DC"/><ellipse cx="120" cy="150" rx="48" ry="8" fill="#D5C4AC" opacity=".6"/><rect x="86" y="64" width="68" height="84" rx="14" fill="#FCFBF8" stroke="#CBB99E" stroke-width="1.5"/><rect x="97" y="84" width="46" height="36" rx="5" fill="#F4ECE1" stroke="#DFD3C0"/><text x="120" y="102" text-anchor="middle" fill="#252E1E" font-family="Cormorant Garamond,serif" font-size="11" font-weight="700">JOYBOY</text><text x="120" y="113" text-anchor="middle" fill="#556649" font-size="5.5" letter-spacing="1.2">OUD</text><rect x="108" y="53" width="24" height="12" rx="2" fill="#DDD0BA"/><rect x="102" y="30" width="36" height="25" rx="5" fill="#313D29"/><path d="M168 48c14 7 18 20 14 34-12-6-17-18-14-34Z" fill="#556649" opacity=".28"/></svg>`,
+          watch: `<svg viewBox="0 0 240 180" class="w-full h-full"><rect width="240" height="180" fill="#EFE7DB"/><ellipse cx="120" cy="154" rx="42" ry="7" fill="#D5C4AC" opacity=".55"/><rect x="105" y="16" width="30" height="148" rx="8" fill="#313D29"/><circle cx="120" cy="90" r="34" fill="#D4BA8B" stroke="#B79A6B" stroke-width="1.5"/><circle cx="120" cy="90" r="28" fill="#FCFBF8"/><line x1="120" y1="68" x2="120" y2="73" stroke="#313D29" stroke-width="2"/><line x1="120" y1="107" x2="120" y2="112" stroke="#313D29" stroke-width="2"/><line x1="98" y1="90" x2="103" y2="90" stroke="#313D29" stroke-width="2"/><line x1="137" y1="90" x2="142" y2="90" stroke="#313D29" stroke-width="2"/><line x1="120" y1="90" x2="120" y2="75" stroke="#252E1E" stroke-width="2.2" stroke-linecap="round"/><line x1="120" y1="90" x2="132" y2="96" stroke="#556649" stroke-width="1.8" stroke-linecap="round"/><circle cx="120" cy="90" r="2.5" fill="#252E1E"/></svg>`,
+          headphones: `<svg viewBox="0 0 240 180" class="w-full h-full"><rect width="240" height="180" fill="#EFE6D8"/><ellipse cx="120" cy="150" rx="54" ry="8" fill="#D2C0A7" opacity=".55"/><path d="M74 96V86a46 46 0 0 1 92 0v10" fill="none" stroke="#313D29" stroke-width="9" stroke-linecap="round"/><path d="M74 96V86a46 46 0 0 1 92 0v10" fill="none" stroke="#4F5E45" stroke-width="3" stroke-linecap="round"/><rect x="64" y="88" width="24" height="46" rx="12" fill="#FAF7F2" stroke="#CBB99E" stroke-width="1.5"/><rect x="152" y="88" width="24" height="46" rx="12" fill="#FAF7F2" stroke="#CBB99E" stroke-width="1.5"/><rect x="78" y="92" width="8" height="38" rx="4" fill="#313D29"/><rect x="154" y="92" width="8" height="38" rx="4" fill="#313D29"/></svg>`,
+          blazer: `<svg viewBox="0 0 240 180" class="w-full h-full"><rect width="240" height="180" fill="#F4ECE1"/><line x1="78" y1="24" x2="162" y2="24" stroke="#CBB99E" stroke-width="3" stroke-linecap="round"/><path d="M120 24v12" stroke="#3F4E35" stroke-width="2"/><path d="M98 44l-26 18 14 78h68l14-78-26-18-22 22-22-22Z" fill="#DFD1BC" stroke="#C4B094" stroke-width="1.5" stroke-linejoin="round"/><path d="M108 44l12 46 12-46" fill="#FCFBF8"/><path d="M98 44l16 54-12 24" fill="none" stroke="#BFA98C" stroke-width="1.5"/><path d="M142 44l-16 54 12 24" fill="none" stroke="#BFA98C" stroke-width="1.5"/><circle cx="115" cy="108" r="2.6" fill="#313D29"/><circle cx="115" cy="120" r="2.6" fill="#313D29"/></svg>`,
+          coffee: `<svg viewBox="0 0 240 180" class="w-full h-full"><rect width="240" height="180" fill="#F2EAE0"/><rect x="58" y="138" width="124" height="10" rx="5" fill="#D5C0A1"/><path d="M94 86h52l-10 52h-32L94 86Z" fill="#FCFBF8" stroke="#D2C4B0" stroke-width="1.5"/><path d="M84 52h72l-16 32h-40L84 52Z" fill="#FFFFFF" stroke="#CFC1AD" stroke-width="1.5"/><path d="M146 98h10a10 10 0 0 1 0 20h-12" fill="none" stroke="#D2C4B0" stroke-width="4" stroke-linecap="round"/><path d="M108 44c0-8 6-8 6-14M122 44c0-8 6-8 6-14" fill="none" stroke="#556649" stroke-width="1.8" stroke-linecap="round" opacity=".55"/></svg>`,
+          wallet: `<svg viewBox="0 0 240 180" class="w-full h-full"><rect width="240" height="180" fill="#F1E8DB"/><ellipse cx="120" cy="142" rx="56" ry="8" fill="#D5C4AC" opacity=".55"/><rect x="64" y="64" width="112" height="68" rx="12" fill="#D7C3A5" stroke="#BFA785" stroke-width="1.5"/><rect x="74" y="74" width="92" height="12" rx="4" fill="#FCFBF8" opacity=".8"/><path d="M68 92h104" stroke="#BFA785" stroke-width="1.2" stroke-dasharray="3 3"/><rect x="134" y="98" width="24" height="12" rx="3" fill="#313D29"/></svg>`,
+          speaker: `<svg viewBox="0 0 240 180" class="w-full h-full"><rect width="240" height="180" fill="#EFE7DA"/><ellipse cx="120" cy="144" rx="54" ry="8" fill="#D2C0A7" opacity=".55"/><rect x="62" y="62" width="116" height="74" rx="16" fill="#FCFBF8" stroke="#CFC1AD" stroke-width="1.5"/><rect x="72" y="72" width="76" height="54" rx="10" fill="#E3D7C5"/><circle cx="163" cy="90" r="9" fill="#313D29"/><circle cx="163" cy="112" r="3" fill="#556649"/><line x1="82" y1="84" x2="138" y2="84" stroke="#BFA98C" stroke-width="1.2" stroke-dasharray="2 3"/><line x1="82" y1="98" x2="138" y2="98" stroke="#BFA98C" stroke-width="1.2" stroke-dasharray="2 3"/><line x1="82" y1="112" x2="138" y2="112" stroke="#BFA98C" stroke-width="1.2" stroke-dasharray="2 3"/></svg>`,
+          shirt: `<svg viewBox="0 0 240 180" class="w-full h-full"><rect width="240" height="180" fill="#EFE7DB"/><path d="M98 40l-28 20 12 24 16-8v64h44V76l16 8 12-24-28-20-12 10h-20L98 40Z" fill="#FFFFFF" stroke="#D5C8B5" stroke-width="1.5" stroke-linejoin="round"/><line x1="120" y1="50" x2="120" y2="140" stroke="#E5DAC8" stroke-width="1.2"/><circle cx="120" cy="68" r="1.8" fill="#313D29"/><circle cx="120" cy="84" r="1.8" fill="#313D29"/><circle cx="120" cy="100" r="1.8" fill="#313D29"/></svg>`,
+          skincare: `<svg viewBox="0 0 240 180" class="w-full h-full"><rect width="240" height="180" fill="#F2ECE2"/><ellipse cx="120" cy="146" rx="64" ry="8" fill="#D5C4AC" opacity=".5"/><rect x="70" y="68" width="32" height="72" rx="8" fill="#FCFBF8" stroke="#D2C4B0" stroke-width="1.5"/><rect x="76" y="54" width="20" height="16" rx="3" fill="#313D29"/><rect x="110" y="52" width="26" height="88" rx="7" fill="#E7ECE3" stroke="#BAC7B2" stroke-width="1.5"/><rect x="116" y="40" width="14" height="12" rx="3" fill="#313D29"/><rect x="144" y="102" width="32" height="38" rx="8" fill="#DFD1BC" stroke="#C4B094" stroke-width="1.5"/><rect x="146" y="94" width="28" height="10" rx="3" fill="#313D29"/></svg>`,
+          burner: `<svg viewBox="0 0 240 180" class="w-full h-full"><rect width="240" height="180" fill="#F3ECE1"/><ellipse cx="120" cy="142" rx="62" ry="11" fill="#DDD0BA"/><path d="M90 88h60l-8 44H98l-8-44Z" fill="#FCFBF8" stroke="#D0C2AE" stroke-width="1.5"/><ellipse cx="120" cy="88" rx="30" ry="7" fill="#E9DCC9"/><path d="M120 76c-10-12 10-18 0-30M110 78c-6-8 4-14 0-22" fill="none" stroke="#556649" stroke-width="1.8" stroke-linecap="round" opacity=".5"/></svg>`,
+          tote: `<svg viewBox="0 0 240 180" class="w-full h-full"><rect width="240" height="180" fill="#F4ECE1"/><ellipse cx="120" cy="148" rx="48" ry="7" fill="#D5C4AC" opacity=".55"/><path d="M100 66V48a20 20 0 0 1 40 0v18" fill="none" stroke="#C4A986" stroke-width="5" stroke-linecap="round"/><path d="M78 66h84l-6 78H84l-6-78Z" fill="#313D29"/><rect x="100" y="92" width="40" height="22" rx="4" fill="#3F4E35"/></svg>`,
+          charger: `<svg viewBox="0 0 240 180" class="w-full h-full"><rect width="240" height="180" fill="#EFE7DB"/><ellipse cx="120" cy="112" rx="62" ry="30" fill="#E0D3BF"/><ellipse cx="120" cy="104" rx="58" ry="26" fill="#FCFBF8" stroke="#D0C2AE" stroke-width="1.5"/><ellipse cx="120" cy="104" rx="22" ry="10" fill="none" stroke="#313D29" stroke-width="3" opacity=".85"/><circle cx="152" cy="104" r="3" fill="#556649"/></svg>`
+        };
+        return svgs[artKey] || svgs.perfume;
+      }
+
+      function renderProductMedia(p) {
+        if (p.imageUrl && p.imageUrl.trim()) {
+          return `<img src="${escapeAttr(p.imageUrl)}" alt="${escapeAttr(state.lang === 'ar' ? p.nameAr : p.nameEn)}" class="w-full h-full object-cover" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" /><div style="display:none" class="w-full h-full">${getProductArtSVG(p.art)}</div>`;
+        }
+        return getProductArtSVG(p.art);
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+      function escapeAttr(str) { return escapeHtml(str); }
+
+      function showToast(msg) {
+        const container = document.getElementById('toastContainer');
+        const el = document.createElement('div');
+        el.className = 'toast-item pointer-events-auto bg-[#252E1E] text-[#FAF7F2] px-4 py-2.5 rounded-full text-xs font-medium shadow-lg flex items-center gap-2 border border-white/10';
+        el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-[#D8C5A8]"></span><span>${escapeHtml(msg)}</span>`;
+        container.appendChild(el);
+        setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 250ms'; setTimeout(() => el.remove(), 260); }, 2600);
+      }
+
+      function applyLanguage() {
+        const dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+        document.documentElement.lang = state.lang;
+        document.documentElement.dir = dir;
+        document.getElementById('langToggleLabel').textContent = state.lang === 'ar' ? 'EN' : 'عربي';
+        document.getElementById('brandSub').textContent = t('brandSub');
+        document.getElementById('searchInput').placeholder = t('searchPlaceholder');
+        const aiIn = document.getElementById('aiInput');
+        if (aiIn) aiIn.placeholder = t('aiPlaceholder');
+        const aiBadge = document.getElementById('aiModeBadge');
+        if (aiBadge) aiBadge.textContent = state.settings.geminiApiKey ? t('aiModeHybrid') : t('aiModeLocal');
+        if (typeof renderAiQuickChips === 'function') renderAiQuickChips();
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (key === 'heroTitle') {
+            el.innerHTML = t(key);
+          } else {
+            el.textContent = t(key);
+          }
+        });
+
+        // Announcement bar & WhatsApp
+        document.getElementById('announcementText').textContent = state.lang === 'ar' ? state.settings.announceAr : state.settings.announceEn;
+        const waSpan = document.querySelector('#announcementWa span');
+        if (waSpan) waSpan.textContent = state.settings.whatsapp;
+        const waNorm = normalizeWaNumber(state.settings.whatsapp);
+        const footerWa = document.getElementById('footerWaLink');
+        if (footerWa) {
+          footerWa.href = `https://api.whatsapp.com/send?phone=${waNorm}`;
+          footerWa.querySelector('span').textContent = `+${waNorm}`;
+        }
+
+        // Delivery fee labels in cart
+        document.getElementById('optCourierPrice').textContent = state.settings.courierFee > 0 ? formatPrice(state.settings.courierFee) : t('free');
+        document.getElementById('optPickupPrice').textContent = state.settings.pickupFee > 0 ? formatPrice(state.settings.pickupFee) : t('free');
+
+        renderCategoryCards();
+        renderFilterPills();
+        renderProducts();
+        renderCart();
+        if (state.isAdminAuth) {
+          renderAdminProducts();
+          renderAdminOrders();
+          fillSettingsForm();
+        }
+        refreshIcons();
+      }
+
+      function refreshIcons() {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+
+      function renderCategoryCards() {
+        const grid = document.getElementById('categoryCardsGrid');
+        grid.innerHTML = CATEGORIES.map(cat => {
+          const count = state.products.filter(p => p.active && p.category === cat.id).length;
+          const active = state.activeCategory === cat.id;
+          return `
+            <button type="button" data-cat-card="${cat.id}" class="text-start p-4 rounded-2xl border transition-all flex flex-col justify-between gap-3 ${active ? 'bg-[#313D29] text-[#FAF7F2] border-[#313D29] shadow-md' : 'bg-white hover:bg-[#F4ECE1] text-[#252E1E] border-[#E2D9CB]'}">
+              <div class="flex items-center justify-between w-full">
+                <span class="w-9 h-9 rounded-full flex items-center justify-center ${active ? 'bg-white/15 text-[#E9DCC9]' : 'bg-[#E7ECE3] text-[#313D29]'}">
+                  <i data-lucide="${cat.icon}" class="w-4 h-4"></i>
+                </span>
+                <span class="text-[11px] font-semibold ${active ? 'text-[#D8C5A8]' : 'text-[#666B5F]'}">${count}</span>
+              </div>
+              <div>
+                <div class="text-sm font-bold leading-tight">${escapeHtml(state.lang === 'ar' ? cat.ar : cat.en)}</div>
+                <div class="text-[11px] mt-1 ${active ? 'text-[#D8C5A8]' : 'text-[#666B5F]'}">${escapeHtml(state.lang === 'ar' ? cat.subAr : cat.subEn)}</div>
+              </div>
+            </button>
+          `;
+        }).join('');
+        grid.querySelectorAll('[data-cat-card]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.activeCategory = btn.dataset.catCard;
+            renderCategoryCards();
+            renderFilterPills();
+            renderProducts();
+            document.getElementById('catalog').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        });
+      }
+
+      function renderFilterPills() {
+        const container = document.getElementById('filterPills');
+        const allItems = [{ id: 'all', label: t('all') }].concat(
+          CATEGORIES.map(c => ({ id: c.id, label: state.lang === 'ar' ? c.ar : c.en }))
+        );
+        container.innerHTML = allItems.map(item => {
+          const active = state.activeCategory === item.id;
+          return `<button type="button" data-pill="${item.id}" class="shrink-0 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium border transition-colors ${active ? 'bg-[#313D29] text-white border-[#313D29]' : 'bg-[#FAF7F2] text-[#3F4E35] border-[#E2D9CB] hover:bg-[#EFE6D8]'}">${escapeHtml(item.label)}</button>`;
+        }).join('');
+        container.querySelectorAll('[data-pill]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.activeCategory = btn.dataset.pill;
+            renderCategoryCards();
+            renderFilterPills();
+            renderProducts();
+          });
+        });
+      }
+
+      function getFilteredProducts() {
+        const q = state.searchQuery.trim().toLowerCase();
+        let list = state.products.filter(p => p.active);
+        if (state.activeCategory !== 'all') {
+          list = list.filter(p => p.category === state.activeCategory);
+        }
+        if (q) {
+          list = list.filter(p => {
+            const hay = `${p.nameAr} ${p.nameEn} ${p.descAr} ${p.descEn} ${getCategoryLabel(p.category)}`.toLowerCase();
+            return hay.includes(q);
+          });
+        }
+        if (state.sortBy === 'price_asc') list.sort((a, b) => a.price - b.price);
+        else if (state.sortBy === 'price_desc') list.sort((a, b) => b.price - a.price);
+        else if (state.sortBy === 'rating') list.sort((a, b) => (b.rating || 0) - (a.rating || 0));
+        return list;
+      }
+
+      function renderProducts() {
+        const grid = document.getElementById('productGrid');
+        const empty = document.getElementById('emptyState');
+        const list = getFilteredProducts();
+        document.getElementById('resultsCount').textContent = list.length;
+
+        if (!list.length) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+          refreshIcons();
+          return;
+        }
+        empty.classList.add('hidden');
+
+        grid.innerHTML = list.map(p => {
+          const title = state.lang === 'ar' ? p.nameAr : p.nameEn;
+          const badge = state.lang === 'ar' ? p.badgeAr : p.badgeEn;
+          return `
+            <article class="product-card bg-white rounded-3xl border border-[#E2D9CB] overflow-hidden flex flex-col">
+              <div data-open-product="${p.id}" class="relative aspect-[4/3] bg-[#F4ECE1] overflow-hidden cursor-pointer">
+                <div class="art-wrap w-full h-full">${renderProductMedia(p)}</div>
+                ${badge ? `<span class="absolute top-3 start-3 px-2.5 py-1 rounded-full bg-white/90 text-[#313D29] text-[10px] font-bold shadow-sm">${escapeHtml(badge)}</span>` : ''}
+                ${!p.inStock ? `<span class="absolute top-3 end-3 px-2.5 py-1 rounded-full bg-[#252E1E]/85 text-white text-[10px] font-semibold">${t('outOfStock')}</span>` : ''}
+              </div>
+              <div class="p-4 flex-1 flex flex-col gap-2">
+                <div class="flex items-center justify-between text-[11px] text-[#666B5F]">
+                  <span>${escapeHtml(getCategoryLabel(p.category))}</span>
+                  <span class="inline-flex items-center gap-1 text-[#3F4E35] font-medium">
+                    <i data-lucide="star" class="w-3 h-3 fill-[#C8A973] text-[#C8A973]"></i>
+                    ${Number(p.rating || 4.8).toFixed(1)}
+                  </span>
+                </div>
+                <h3 data-open-product="${p.id}" class="text-sm sm:text-[15px] font-bold text-[#252E1E] leading-snug cursor-pointer hover:text-[#3F4E35] transition-colors">${escapeHtml(title)}</h3>
+                <div class="mt-auto pt-3 flex items-center justify-between gap-2 border-t border-[#F4ECE1]">
+                  <span class="text-base font-bold text-[#313D29]">${formatPrice(p.price)}</span>
+                  <div class="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      data-wa-product="${p.id}"
+                      ${!p.inStock ? 'disabled' : ''}
+                      title="${t('waProductBtn')}"
+                      aria-label="${t('waProductBtn')}"
+                      class="w-8 h-8 rounded-full inline-flex items-center justify-center transition-colors ${p.inStock ? 'bg-[#E7ECE3] hover:bg-[#D5E0CE] text-[#252E1E]' : 'bg-[#E9E4DB] text-[#8B8E85] cursor-not-allowed'}"
+                    >
+                      <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    </button>
+                    <button
+                      type="button"
+                      data-add-cart="${p.id}"
+                      ${!p.inStock ? 'disabled' : ''}
+                      class="px-3 py-2 rounded-full text-xs font-semibold inline-flex items-center gap-1 transition-colors ${p.inStock ? 'bg-[#313D29] hover:bg-[#252E1E] text-white' : 'bg-[#E9E4DB] text-[#8B8E85] cursor-not-allowed'}"
+                    >
+                      <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                      <span>${p.inStock ? t('addToCart') : t('outOfStock')}</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-open-product]').forEach(el => {
+          el.addEventListener('click', () => openProductModal(el.dataset.openProduct));
+        });
+        grid.querySelectorAll('[data-add-cart]').forEach(btn => {
+          btn.addEventListener('click', () => addToCart(btn.dataset.addCart, 1));
+        });
+        grid.querySelectorAll('[data-wa-product]').forEach(btn => {
+          btn.addEventListener('click', () => openDirectProductWhatsapp(btn.dataset.waProduct, 1));
+        });
+        refreshIcons();
+      }
+
+      // Product Detail Modal
+      function openProductModal(id) {
+        const p = state.products.find(item => item.id === id);
+        if (!p) return;
+        state.activeModalProductId = p.id;
+        state.activeModalQty = 1;
+        document.getElementById('pmCategory').textContent = getCategoryLabel(p.category);
+        document.getElementById('pmMedia').innerHTML = renderProductMedia(p);
+        document.getElementById('pmTitle').textContent = state.lang === 'ar' ? p.nameAr : p.nameEn;
+        document.getElementById('pmPrice').textContent = formatPrice(p.price);
+        document.getElementById('pmDesc').textContent = state.lang === 'ar' ? p.descAr : p.descEn;
+        const badge = document.getElementById('pmStockBadge');
+        badge.textContent = p.inStock ? t('inStock') : t('outOfStock');
+        badge.className = `text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${p.inStock ? 'bg-[#E7ECE3] text-[#313D29]' : 'bg-red-50 text-red-700'}`;
+        document.getElementById('pmRating').innerHTML = `<i data-lucide="star" class="w-3.5 h-3.5 fill-[#C8A973] text-[#C8A973]"></i> <span>${Number(p.rating || 4.8).toFixed(1)} / 5.0</span>`;
+        document.getElementById('pmQtyVal').textContent = '1';
+        const addBtn = document.getElementById('pmAddBtn');
+        addBtn.disabled = !p.inStock;
+        const waBtn = document.getElementById('pmWaBtn');
+        if (waBtn) waBtn.disabled = !p.inStock;
+        document.getElementById('productModal').classList.add('open');
+        refreshIcons();
+      }
+      function closeProductModal() {
+        document.getElementById('productModal').classList.remove('open');
+      }
+
+      // Cart Logic
+      function saveCart() { writeStore(STORAGE_KEYS.cart, state.cart); }
+
+      function addToCart(productId, qty) {
+        const p = state.products.find(x => x.id === productId);
+        if (!p || !p.inStock) return;
+        const existing = state.cart.find(item => item.id === productId);
+        if (existing) existing.qty += qty;
+        else state.cart.push({ id: productId, qty });
+        saveCart();
+        renderCart();
+        showToast(t('toastAdded'));
+      }
+
+      function updateCartQty(productId, delta) {
+        const item = state.cart.find(x => x.id === productId);
+        if (!item) return;
+        item.qty += delta;
+        if (item.qty <= 0) state.cart = state.cart.filter(x => x.id !== productId);
+        saveCart();
+        renderCart();
+      }
+
+      function removeCartItem(productId) {
+        state.cart = state.cart.filter(x => x.id !== productId);
+        saveCart();
+        renderCart();
+      }
+
+      function getCartTotals() {
+        let subtotal = 0;
+        let count = 0;
+        const items = [];
+        state.cart.forEach(c => {
+          const p = state.products.find(x => x.id === c.id);
+          if (!p) return;
+          const line = p.price * c.qty;
+          subtotal += line;
+          count += c.qty;
+          items.push({ product: p, qty: c.qty, line });
+        });
+        const deliveryFee = items.length ? Number(state.deliveryMethod === 'courier' ? state.settings.courierFee : state.settings.pickupFee) || 0 : 0;
+        return { items, count, subtotal, deliveryFee, total: subtotal + deliveryFee };
+      }
+
+      function renderCart() {
+        const { items, count, subtotal, deliveryFee, total } = getCartTotals();
+        document.getElementById('cartCountBadge').textContent = count;
+        document.getElementById('drawerCartCount').textContent = count;
+
+        const emptyMsg = document.getElementById('cartEmptyMsg');
+        const listEl = document.getElementById('cartItemsList');
+        const formWrap = document.getElementById('checkoutFormWrap');
+        const footer = document.getElementById('cartFooter');
+
+        if (!items.length) {
+          emptyMsg.classList.remove('hidden');
+          listEl.innerHTML = '';
+          formWrap.classList.add('hidden');
+          footer.classList.add('hidden');
+          return;
+        }
+        emptyMsg.classList.add('hidden');
+        formWrap.classList.remove('hidden');
+        footer.classList.remove('hidden');
+
+        listEl.innerHTML = items.map(({ product: p, qty, line }) => {
+          const name = state.lang === 'ar' ? p.nameAr : p.nameEn;
+          return `
+            <div class="bg-white rounded-2xl border border-[#E2D9CB] p-3 flex items-center gap-3">
+              <div class="w-16 h-16 rounded-xl overflow-hidden bg-[#F4ECE1] shrink-0 border border-[#EAE0D1]">
+                ${renderProductMedia(p)}
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="text-xs sm:text-sm font-bold text-[#252E1E] truncate">${escapeHtml(name)}</div>
+                <div class="text-xs text-[#556649] font-semibold mt-0.5">${formatPrice(line)}</div>
+                <div class="flex items-center justify-between mt-2">
+                  <div class="inline-flex items-center rounded-full border border-[#E2D9CB] bg-[#FAF7F2]">
+                    <button type="button" data-cart-minus="${p.id}" class="w-6 h-6 flex items-center justify-center text-xs font-bold hover:bg-[#E9DCC9] rounded-full">−</button>
+                    <span class="w-6 text-center text-xs font-semibold">${qty}</span>
+                    <button type="button" data-cart-plus="${p.id}" class="w-6 h-6 flex items-center justify-center text-xs font-bold hover:bg-[#E9DCC9] rounded-full">+</button>
+                  </div>
+                  <button type="button" data-cart-del="${p.id}" class="text-xs text-red-700 hover:text-red-900 p-1" aria-label="حذف">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        listEl.querySelectorAll('[data-cart-minus]').forEach(b => b.addEventListener('click', () => updateCartQty(b.dataset.cartMinus, -1)));
+        listEl.querySelectorAll('[data-cart-plus]').forEach(b => b.addEventListener('click', () => updateCartQty(b.dataset.cartPlus, 1)));
+        listEl.querySelectorAll('[data-cart-del]').forEach(b => b.addEventListener('click', () => removeCartItem(b.dataset.cartDel)));
+
+        document.getElementById('cartSubtotal').textContent = formatPrice(subtotal);
+        document.getElementById('cartDeliveryFee').textContent = deliveryFee > 0 ? formatPrice(deliveryFee) : t('free');
+        document.getElementById('cartGrandTotal').textContent = formatPrice(total);
+        refreshIcons();
+      }
+
+      function openCart() {
+        document.getElementById('cartBackdrop').classList.add('open');
+        document.getElementById('cartDrawer').classList.add('open');
+      }
+      function closeCart() {
+        document.getElementById('cartBackdrop').classList.remove('open');
+        document.getElementById('cartDrawer').classList.remove('open');
+      }
+
+      function handleWhatsappOrder() {
+        const err = document.getElementById('checkoutError');
+        const name = document.getElementById('custName').value.trim();
+        const phone = document.getElementById('custPhone').value.trim();
+        const city = document.getElementById('custCity').value.trim();
+        const address = document.getElementById('custAddress').value.trim();
+        const { items, subtotal, deliveryFee, total } = getCartTotals();
+
+        if (!items.length) return;
+        if (!name || !phone || !city) {
+          err.textContent = t('errFillRequired');
+          err.classList.remove('hidden');
+          return;
+        }
+        err.classList.add('hidden');
+
+        const orderId = 'JB-' + String(Date.now()).slice(-5);
+        const deliveryLabelAr = state.deliveryMethod === 'courier' ? 'مندوب توصيل' : 'تسليم مباشر';
+        const lines = items.map(({ product: p, qty, line }) => `- ${p.nameAr} (${p.id}) | الكمية: ${qty} | السعر: ${line} ر.س`).join('\n');
+        const message = [
+          `طلب جديد من متجر JoyBoy`,
+          `رقم الطلب: ${orderId}`,
+          `------------------`,
+          lines,
+          `------------------`,
+          `المجموع الفرعي: ${subtotal} ر.س`,
+          `التوصيل: ${deliveryLabelAr} (${deliveryFee > 0 ? deliveryFee + ' ر.س' : 'مجاني'})`,
+          `الدفع: عند الاستلام`,
+          `الإجمالي: ${total} ر.س`,
+          `------------------`,
+          `الاسم: ${name}`,
+          `الجوال: ${phone}`,
+          `المدينة/الحي: ${city}${address ? ' - ' + address : ''}`
+        ].join('\n');
+
+        // Log into admin orders
+        const newOrder = {
+          id: orderId,
+          createdAt: new Date().toISOString(),
+          name,
+          phone,
+          city,
+          address,
+          deliveryMethod: state.deliveryMethod,
+          itemsSummary: items.map(({ product: p, qty }) => `${p.nameAr} ×${qty}`).join('، '),
+          total,
+          status: 'new'
+        };
+        state.orders.unshift(newOrder);
+        writeStore(STORAGE_KEYS.orders, state.orders);
+
+        const waUrl = buildWhatsappUrl(message);
+        document.getElementById('orderRefText').textContent = `${orderId} · ${formatPrice(total)}`;
+        document.getElementById('orderMessagePreview').textContent = message;
+        document.getElementById('ocWhatsappLink').href = waUrl;
+        document.getElementById('ocKeptHint').classList.remove('hidden');
+        document.getElementById('ocClearCartBtn').classList.remove('hidden');
+        closeCart();
+        document.getElementById('orderConfirmModal').classList.add('open');
+        // Auto-copy so product details are never lost even if WhatsApp strips text
+        copyTextSilently(message, t('toastCopiedForWa'));
+        refreshIcons();
+      }
+
+      function openDirectProductWhatsapp(productId, qty) {
+        const p = state.products.find(x => x.id === productId);
+        if (!p || !p.inStock) return;
+        const safeQty = Math.max(1, Number(qty) || 1);
+        const lineTotal = p.price * safeQty;
+        const catName = getCategoryLabel(p.category);
+        const orderId = 'JB-' + String(Date.now()).slice(-5);
+        const message = [
+          `استفسار / طلب منتج من متجر JoyBoy`,
+          `رقم المرجع: ${orderId}`,
+          `------------------`,
+          `المنتج: ${p.nameAr}`,
+          `الاسم الإنجليزي: ${p.nameEn}`,
+          `الرمز: ${p.id}`,
+          `الفئة: ${catName}`,
+          `الكمية: ${safeQty}`,
+          `سعر القطعة: ${p.price} ر.س`,
+          `الإجمالي قبل التوصيل: ${lineTotal} ر.س`,
+          `الدفع: عند الاستلام (مندوب توصيل أو تسليم مباشر)`
+        ].join('\n');
+
+        const waUrl = buildWhatsappUrl(message);
+        document.getElementById('orderRefText').textContent = `${orderId} · ${formatPrice(lineTotal)}`;
+        document.getElementById('orderMessagePreview').textContent = message;
+        document.getElementById('ocWhatsappLink').href = waUrl;
+        document.getElementById('ocKeptHint').classList.add('hidden');
+        document.getElementById('ocClearCartBtn').classList.add('hidden');
+        closeProductModal();
+        document.getElementById('orderConfirmModal').classList.add('open');
+        copyTextSilently(message, t('toastCopiedForWa'));
+        refreshIcons();
+      }
+
+      // Admin Dashboard Logic
+      function openAdminGate() {
+        if (state.isAdminAuth) {
+          showAdminView();
+          return;
+        }
+        document.getElementById('adminPassInput').value = '';
+        document.getElementById('adminLoginError').classList.add('hidden');
+        document.getElementById('adminLoginModal').classList.add('open');
+      }
+
+      function showAdminView() {
+        document.getElementById('storeView').classList.add('hidden');
+        document.getElementById('adminView').classList.remove('hidden');
+        switchAdminTab(state.adminTab);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function showStoreView() {
+        document.getElementById('adminView').classList.add('hidden');
+        document.getElementById('storeView').classList.remove('hidden');
+        renderCategoryCards();
+        renderFilterPills();
+        renderProducts();
+        renderCart();
+      }
+
+      function switchAdminTab(tab) {
+        state.adminTab = tab;
+        document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+          const active = btn.dataset.adminTab === tab;
+          btn.className = `admin-tab-btn px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors ${active ? 'bg-[#313D29] text-white' : 'text-[#3F4E35] hover:bg-[#F4ECE1]'}`;
+        });
+        document.getElementById('adminTabProducts').classList.toggle('hidden', tab !== 'products');
+        document.getElementById('adminTabOrders').classList.toggle('hidden', tab !== 'orders');
+        document.getElementById('adminTabSettings').classList.toggle('hidden', tab !== 'settings');
+
+        if (tab === 'products') renderAdminProducts();
+        if (tab === 'orders') renderAdminOrders();
+        if (tab === 'settings') fillSettingsForm();
+        refreshIcons();
+      }
+
+      function renderAdminProducts() {
+        const total = state.products.length;
+        const activeCount = state.products.filter(p => p.active).length;
+        const hiddenCount = total - activeCount;
+        const outCount = state.products.filter(p => !p.inStock).length;
+
+        document.getElementById('adminProductKpis').innerHTML = [
+          { label: state.lang === 'ar' ? 'إجمالي المنتجات' : 'Total Products', val: total },
+          { label: state.lang === 'ar' ? 'ظاهر في المتجر' : 'Visible', val: activeCount },
+          { label: state.lang === 'ar' ? 'مخفي مؤقتاً' : 'Hidden', val: hiddenCount },
+          { label: state.lang === 'ar' ? 'نفد من المخزون' : 'Out of Stock', val: outCount }
+        ].map(k => `
+          <div class="bg-white rounded-2xl border border-[#E2D9CB] p-4">
+            <div class="text-xs text-[#666B5F]">${k.label}</div>
+            <div class="text-2xl font-bold text-[#252E1E] mt-1">${k.val}</div>
+          </div>
+        `).join('');
+
+        const tbody = document.getElementById('adminProductsTableBody');
+        tbody.innerHTML = state.products.map(p => `
+          <tr class="hover:bg-[#FAF7F2]">
+            <td class="py-3 px-2">
+              <div class="flex items-center gap-3 min-w-[200px]">
+                <div class="w-11 h-11 rounded-xl overflow-hidden bg-[#F4ECE1] shrink-0 border border-[#E2D9CB]">${renderProductMedia(p)}</div>
+                <div>
+                  <div class="font-semibold text-[#252E1E] text-xs sm:text-sm">${escapeHtml(p.nameAr)}</div>
+                  <div class="text-[11px] text-[#666B5F]">${escapeHtml(p.nameEn)}</div>
+                </div>
+              </div>
+            </td>
+            <td class="py-3 px-2 text-xs text-[#3F4E35]">${escapeHtml(getCategoryLabel(p.category))}</td>
+            <td class="py-3 px-2 text-xs sm:text-sm font-bold text-[#252E1E] whitespace-nowrap">${formatPrice(p.price)}</td>
+            <td class="py-3 px-2">
+              <button type="button" data-toggle-stock="${p.id}" class="px-2.5 py-1 rounded-full text-[11px] font-semibold ${p.inStock ? 'bg-[#E7ECE3] text-[#313D29]' : 'bg-red-50 text-red-700'}">
+                ${p.inStock ? t('inStock') : t('outOfStock')}
+              </button>
+            </td>
+            <td class="py-3 px-2">
+              <button type="button" data-toggle-active="${p.id}" class="px-2.5 py-1 rounded-full text-[11px] font-semibold ${p.active ? 'bg-[#313D29] text-white' : 'bg-[#E9DCC9] text-[#5C6155]'}">
+                ${p.active ? t('visibleOn') : t('visibleOff')}
+              </button>
+            </td>
+            <td class="py-3 px-2 text-end whitespace-nowrap">
+              <button type="button" data-edit-prod="${p.id}" class="p-1.5 rounded-lg hover:bg-[#E7ECE3] text-[#3F4E35]" title="تعديل">
+                <i data-lucide="pencil" class="w-4 h-4"></i>
+              </button>
+              <button type="button" data-del-prod="${p.id}" class="p-1.5 rounded-lg hover:bg-red-50 text-red-700" title="حذف">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </td>
+          </tr>
+        `).join('');
+
+        tbody.querySelectorAll('[data-toggle-stock]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const p = state.products.find(x => x.id === btn.dataset.toggleStock);
+            if (!p) return;
+            p.inStock = !p.inStock;
+            writeStore(STORAGE_KEYS.products, state.products);
+            renderAdminProducts();
+          });
+        });
+        tbody.querySelectorAll('[data-toggle-active]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const p = state.products.find(x => x.id === btn.dataset.toggleActive);
+            if (!p) return;
+            p.active = !p.active;
+            writeStore(STORAGE_KEYS.products, state.products);
+            renderAdminProducts();
+          });
+        });
+        tbody.querySelectorAll('[data-edit-prod]').forEach(btn => {
+          btn.addEventListener('click', () => openProductEditModal(btn.dataset.editProd));
+        });
+        tbody.querySelectorAll('[data-del-prod]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.products = state.products.filter(x => x.id !== btn.dataset.delProd);
+            writeStore(STORAGE_KEYS.products, state.products);
+            renderAdminProducts();
+            showToast(t('toastProductDeleted'));
+          });
+        });
+        refreshIcons();
+      }
+
+      function renderAdminOrders() {
+        const totalOrders = state.orders.length;
+        const newCount = state.orders.filter(o => o.status === 'new').length;
+        const doneCount = state.orders.filter(o => o.status === 'done').length;
+        const revenue = state.orders.reduce((s, o) => s + (Number(o.total) || 0), 0);
+
+        document.getElementById('adminOrderKpis').innerHTML = [
+          { label: state.lang === 'ar' ? 'إجمالي الطلبات' : 'Total Orders', val: totalOrders },
+          { label: state.lang === 'ar' ? 'طلبات جديدة' : 'New Orders', val: newCount },
+          { label: state.lang === 'ar' ? 'تم التسليم' : 'Delivered', val: doneCount },
+          { label: state.lang === 'ar' ? 'إجمالي القيمة' : 'Total Value', val: formatPrice(revenue) }
+        ].map(k => `
+          <div class="bg-white rounded-2xl border border-[#E2D9CB] p-4">
+            <div class="text-xs text-[#666B5F]">${k.label}</div>
+            <div class="text-xl sm:text-2xl font-bold text-[#252E1E] mt-1">${k.val}</div>
+          </div>
+        `).join('');
+
+        const list = document.getElementById('adminOrdersList');
+        if (!state.orders.length) {
+          list.innerHTML = `<div class="text-center py-10 text-sm text-[#666B5F] bg-[#FAF7F2] rounded-2xl border border-[#E2D9CB]">${t('noOrdersYet')}</div>`;
+          return;
+        }
+        list.innerHTML = state.orders.map(o => `
+          <div class="bg-[#FAF7F2] rounded-2xl border border-[#E2D9CB] p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-bold text-sm text-[#252E1E]">${escapeHtml(o.id)}</span>
+                <span class="text-xs text-[#666B5F]">• ${escapeHtml(o.name)} (${escapeHtml(o.city)})</span>
+                <span class="text-xs text-[#3F4E35]" dir="ltr">${escapeHtml(o.phone)}</span>
+              </div>
+              <div class="text-xs text-[#555A4F]">${escapeHtml(o.itemsSummary || '')}</div>
+              <div class="text-[11px] text-[#666B5F]">${o.deliveryMethod === 'courier' ? t('optCourier') : t('optPickup')} · ${formatPrice(o.total)}</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <select data-order-status="${o.id}" class="px-3 py-1.5 rounded-full border border-[#D8C5A8] bg-white text-xs font-semibold text-[#252E1E]">
+                <option value="new" ${o.status === 'new' ? 'selected' : ''}>${t('statusNew')}</option>
+                <option value="shipping" ${o.status === 'shipping' ? 'selected' : ''}>${t('statusShipping')}</option>
+                <option value="done" ${o.status === 'done' ? 'selected' : ''}>${t('statusDone')}</option>
+              </select>
+            </div>
+          </div>
+        `).join('');
+
+        list.querySelectorAll('[data-order-status]').forEach(sel => {
+          sel.addEventListener('change', () => {
+            const ord = state.orders.find(x => x.id === sel.dataset.orderStatus);
+            if (!ord) return;
+            ord.status = sel.value;
+            writeStore(STORAGE_KEYS.orders, state.orders);
+            renderAdminOrders();
+          });
+        });
+      }
+
+      function fillSettingsForm() {
+        document.getElementById('setCourierFee').value = state.settings.courierFee;
+        document.getElementById('setPickupFee').value = state.settings.pickupFee;
+        document.getElementById('setWhatsapp').value = state.settings.whatsapp;
+        document.getElementById('setAdminPass').value = state.settings.adminPassword;
+        document.getElementById('setAnnounceAr').value = state.settings.announceAr;
+        document.getElementById('setAnnounceEn').value = state.settings.announceEn;
+        const aiKeyEl = document.getElementById('setAiKey');
+        if (aiKeyEl) aiKeyEl.value = state.settings.geminiApiKey || '';
+      }
+
+      function openProductEditModal(prodId) {
+        const catSelect = document.getElementById('peCategory');
+        catSelect.innerHTML = CATEGORIES.map(c => `<option value="${c.id}">${escapeHtml(state.lang === 'ar' ? c.ar : c.en)}</option>`).join('');
+        state.uploadedImageData = '';
+        document.getElementById('peImageUpload').value = '';
+
+        if (prodId) {
+          const p = state.products.find(x => x.id === prodId);
+          if (!p) return;
+          document.getElementById('prodEditTitle').textContent = t('editProduct');
+          document.getElementById('peId').value = p.id;
+          document.getElementById('peNameAr').value = p.nameAr;
+          document.getElementById('peNameEn').value = p.nameEn;
+          document.getElementById('peCategory').value = p.category;
+          document.getElementById('pePrice').value = p.price;
+          document.getElementById('peDescAr').value = p.descAr || '';
+          document.getElementById('peDescEn').value = p.descEn || '';
+          document.getElementById('peImageUrl').value = p.imageUrl && !p.imageUrl.startsWith('data:') ? p.imageUrl : '';
+          document.getElementById('peInStock').checked = Boolean(p.inStock);
+          document.getElementById('peActive').checked = Boolean(p.active);
+        } else {
+          document.getElementById('prodEditTitle').textContent = t('addProduct');
+          document.getElementById('peId').value = '';
+          document.getElementById('prodEditForm').reset();
+          document.getElementById('peInStock').checked = true;
+          document.getElementById('peActive').checked = true;
+        }
+        document.getElementById('prodEditModal').classList.add('open');
+      }
+
+      // Wire Up Event Listeners
+      document.getElementById('yearSpan').textContent = new Date().getFullYear();
+
+      document.getElementById('langToggleBtn').addEventListener('click', () => {
+        state.lang = state.lang === 'ar' ? 'en' : 'ar';
+        writeStore(STORAGE_KEYS.lang, state.lang);
+        if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('sw.js').catch(() => {});
+        });
+      }
+      applyLanguage();
+      });
+
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        renderProducts();
+      });
+
+      document.getElementById('sortSelect').addEventListener('change', (e) => {
+        state.sortBy = e.target.value;
+        renderProducts();
+      });
+
+      document.getElementById('clearCatBtn').addEventListener('click', () => {
+        state.activeCategory = 'all';
+        renderCategoryCards();
+        renderFilterPills();
+        renderProducts();
+      });
+
+      document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+        state.activeCategory = 'all';
+        state.searchQuery = '';
+        state.sortBy = 'featured';
+        document.getElementById('searchInput').value = '';
+        document.getElementById('sortSelect').value = 'featured';
+        renderCategoryCards();
+        renderFilterPills();
+        renderProducts();
+      });
+
+      // Cart drawer
+      document.getElementById('cartOpenBtn').addEventListener('click', openCart);
+      document.getElementById('heroQuickOrderBtn').addEventListener('click', openCart);
+      document.getElementById('cartCloseBtn').addEventListener('click', closeCart);
+      document.getElementById('cartBackdrop').addEventListener('click', (e) => {
+        if (e.target.id === 'cartBackdrop') closeCart();
+      });
+      document.querySelectorAll('input[name="deliveryMethod"]').forEach(r => {
+        r.addEventListener('change', (e) => {
+          state.deliveryMethod = e.target.value;
+          renderCart();
+        });
+      });
+      document.getElementById('whatsappOrderBtn').addEventListener('click', handleWhatsappOrder);
+
+      // Product Modal
+      document.getElementById('pmCloseBtn').addEventListener('click', closeProductModal);
+      document.getElementById('productModal').addEventListener('click', (e) => {
+        if (e.target.id === 'productModal') closeProductModal();
+      });
+      document.getElementById('pmQtyMinus').addEventListener('click', () => {
+        state.activeModalQty = Math.max(1, state.activeModalQty - 1);
+        document.getElementById('pmQtyVal').textContent = state.activeModalQty;
+      });
+      document.getElementById('pmQtyPlus').addEventListener('click', () => {
+        state.activeModalQty += 1;
+        document.getElementById('pmQtyVal').textContent = state.activeModalQty;
+      });
+      document.getElementById('pmAddBtn').addEventListener('click', () => {
+        if (state.activeModalProductId) {
+          addToCart(state.activeModalProductId, state.activeModalQty);
+          closeProductModal();
+        }
+      });
+      document.getElementById('pmWaBtn').addEventListener('click', () => {
+        if (state.activeModalProductId) {
+          openDirectProductWhatsapp(state.activeModalProductId, state.activeModalQty);
+        }
+      });
+
+      // Order Confirmation Modal
+      document.getElementById('ocCloseBtn').addEventListener('click', () => {
+        document.getElementById('orderConfirmModal').classList.remove('open');
+      });
+      document.getElementById('orderConfirmModal').addEventListener('click', (e) => {
+        if (e.target.id === 'orderConfirmModal') {
+          document.getElementById('orderConfirmModal').classList.remove('open');
+        }
+      });
+      document.getElementById('ocWhatsappLink').addEventListener('click', () => {
+        const text = document.getElementById('orderMessagePreview').textContent;
+        if (text) copyTextSilently(text, t('toastCopiedForWa'));
+      });
+      document.getElementById('ocClearCartBtn').addEventListener('click', () => {
+        state.cart = [];
+        saveCart();
+        renderCart();
+        document.getElementById('orderConfirmModal').classList.remove('open');
+      });
+      document.getElementById('ocCopyBtn').addEventListener('click', () => {
+        const text = document.getElementById('orderMessagePreview').textContent;
+        copyTextSilently(text, t('toastCopied'));
+      });
+      function fallbackCopy(text, toastMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        ta.remove();
+        if (toastMsg) showToast(toastMsg);
+      }
+
+      // Admin Gate & Tabs
+      document.getElementById('adminEntryBtn').addEventListener('click', openAdminGate);
+      document.getElementById('footerAdminBtn').addEventListener('click', openAdminGate);
+      document.getElementById('alCloseBtn').addEventListener('click', () => {
+        document.getElementById('adminLoginModal').classList.remove('open');
+      });
+      document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const entered = document.getElementById('adminPassInput').value;
+        const err = document.getElementById('adminLoginError');
+        if (entered === state.settings.adminPassword) {
+          state.isAdminAuth = true;
+          document.getElementById('adminLoginModal').classList.remove('open');
+          showAdminView();
+        } else {
+          err.textContent = t('errBadPass');
+          err.classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('adminBackStoreBtn').addEventListener('click', showStoreView);
+      document.getElementById('adminLogoutBtn').addEventListener('click', () => {
+        state.isAdminAuth = false;
+        showStoreView();
+      });
+      document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchAdminTab(btn.dataset.adminTab));
+      });
+
+      document.getElementById('addProductBtn').addEventListener('click', () => openProductEditModal(null));
+      document.getElementById('peCloseBtn').addEventListener('click', () => document.getElementById('prodEditModal').classList.remove('open'));
+      document.getElementById('peCancelBtn').addEventListener('click', () => document.getElementById('prodEditModal').classList.remove('open'));
+
+      document.getElementById('peImageUpload').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => { state.uploadedImageData = reader.result; };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('prodEditForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = document.getElementById('peId').value;
+        const category = document.getElementById('peCategory').value;
+        const artMap = { fashion: 'blazer', electronics: 'headphones', perfumes: 'perfume', home: 'coffee', accessories: 'watch' };
+        const existing = id ? state.products.find(x => x.id === id) : null;
+        const urlVal = document.getElementById('peImageUrl').value.trim();
+        const finalImg = state.uploadedImageData || urlVal || (existing ? existing.imageUrl : '');
+
+        const data = {
+          id: id || ('p-' + Date.now()),
+          category,
+          nameAr: document.getElementById('peNameAr').value.trim(),
+          nameEn: document.getElementById('peNameEn').value.trim(),
+          descAr: document.getElementById('peDescAr').value.trim(),
+          descEn: document.getElementById('peDescEn').value.trim(),
+          price: Number(document.getElementById('pePrice').value) || 0,
+          rating: existing ? existing.rating : 4.8,
+          art: existing ? existing.art : (artMap[category] || 'perfume'),
+          badgeAr: existing ? existing.badgeAr : '',
+          badgeEn: existing ? existing.badgeEn : '',
+          imageUrl: finalImg,
+          inStock: document.getElementById('peInStock').checked,
+          active: document.getElementById('peActive').checked
+        };
+
+        if (existing) {
+          Object.assign(existing, data);
+        } else {
+          state.products.unshift(data);
+        }
+        writeStore(STORAGE_KEYS.products, state.products);
+        document.getElementById('prodEditModal').classList.remove('open');
+        renderAdminProducts();
+        showToast(t('toastProductSaved'));
+      });
+
+      document.getElementById('settingsForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.settings = {
+          courierFee: Math.max(0, Number(document.getElementById('setCourierFee').value) || 0),
+          pickupFee: Math.max(0, Number(document.getElementById('setPickupFee').value) || 0),
+          whatsapp: document.getElementById('setWhatsapp').value.trim() || '0570896793',
+          adminPassword: document.getElementById('setAdminPass').value.trim() || 'joyboy123',
+          announceAr: document.getElementById('setAnnounceAr').value.trim(),
+          announceEn: document.getElementById('setAnnounceEn').value.trim(),
+          geminiApiKey: (document.getElementById('setAiKey') ? document.getElementById('setAiKey').value.trim() : '')
+        };
+        writeStore(STORAGE_KEYS.settings, state.settings);
+        applyLanguage();
+        showToast(t('toastSettingsSaved'));
+      });
+
+      // Brand link returns to storefront top
+      document.getElementById('brandLink').addEventListener('click', (e) => {
+        if (!document.getElementById('adminView').classList.contains('hidden')) {
+          e.preventDefault();
+          showStoreView();
+        }
+      });
+
+      // --- Dual-Layer JoyBoy Smart AI Assistant (Offline-First + Optional Gemini API Fallback) ---
+      let aiHistory = [];
+
+      function getAiQuickPrompts() {
+        return state.lang === 'ar'
+          ? ['هدية تحت 350 ر.س', 'أبغى عطر أو ساعة', 'أرخص المنتجات المتوفرة', 'كيف التوصيل والدفع؟']
+          : ['Gift under 350 SAR', 'Perfume or watch', 'Cheapest in-stock', 'Delivery & COD info'];
+      }
+
+      function renderAiQuickChips() {
+        const box = document.getElementById('aiQuickChips');
+        if (!box) return;
+        box.innerHTML = getAiQuickPrompts().map(q =>
+          `<button type="button" data-ai-chip="${escapeAttr(q)}" class="shrink-0 px-3 py-1 rounded-full bg-[#F4ECE1] hover:bg-[#E7ECE3] text-[#252E1E] text-[11px] font-medium border border-[#E2D9CB] transition-colors">${escapeHtml(q)}</button>`
+        ).join('');
+        box.querySelectorAll('[data-ai-chip]').forEach(btn => {
+          btn.addEventListener('click', () => handleAiUserMessage(btn.dataset.aiChip));
+        });
+      }
+
+      function appendAiBubble(role, text, recs) {
+        const wrap = document.getElementById('aiMessages');
+        if (!wrap) return;
+        const isUser = role === 'user';
+        const div = document.createElement('div');
+        div.className = `flex flex-col ${isUser ? 'items-end' : 'items-start'} gap-2`;
+        const bubble = document.createElement('div');
+        bubble.className = isUser
+          ? 'max-w-[85%] px-3.5 py-2 rounded-2xl rounded-ee-sm bg-[#313D29] text-[#FAF7F2] text-xs sm:text-[13px] leading-relaxed'
+          : 'max-w-[92%] px-3.5 py-2.5 rounded-2xl rounded-es-sm bg-white border border-[#E2D9CB] text-[#252E1E] text-xs sm:text-[13px] leading-relaxed shadow-sm whitespace-pre-line';
+        bubble.textContent = text;
+        div.appendChild(bubble);
+
+        if (recs && recs.length) {
+          const cards = document.createElement('div');
+          cards.className = 'w-full space-y-2';
+          cards.innerHTML = recs.map(p => `
+            <div class="bg-white rounded-2xl border border-[#E2D9CB] p-2.5 flex items-center gap-2.5 shadow-sm">
+              <div class="w-12 h-12 rounded-xl overflow-hidden bg-[#F4ECE1] shrink-0 border border-[#EAE0D1]">${renderProductMedia(p)}</div>
+              <div class="flex-1 min-w-0">
+                <div class="text-xs font-bold text-[#252E1E] truncate">${escapeHtml(state.lang === 'ar' ? p.nameAr : p.nameEn)}</div>
+                <div class="text-[11px] font-semibold text-[#556649]">${formatPrice(p.price)}</div>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-ai-wa="${p.id}" class="w-7 h-7 rounded-full bg-[#E7ECE3] hover:bg-[#D5E0CE] text-[#252E1E] inline-flex items-center justify-center" title="${t('waProductBtn')}">
+                  <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                </button>
+                <button type="button" data-ai-add="${p.id}" class="px-2.5 py-1 rounded-full bg-[#313D29] hover:bg-[#252E1E] text-white text-[10px] font-semibold">+ ${state.lang === 'ar' ? 'أضف' : 'Add'}</button>
+              </div>
+            </div>
+          `).join('');
+          cards.querySelectorAll('[data-ai-add]').forEach(b => b.addEventListener('click', () => addToCart(b.dataset.aiAdd, 1)));
+          cards.querySelectorAll('[data-ai-wa]').forEach(b => b.addEventListener('click', () => openDirectProductWhatsapp(b.dataset.aiWa, 1)));
+          div.appendChild(cards);
+        }
+
+        wrap.appendChild(div);
+        wrap.scrollTop = wrap.scrollHeight;
+        refreshIcons();
+      }
+
+      function runLocalSmartEngine(rawQuery) {
+        const q = rawQuery.toLowerCase();
+        const available = state.products.filter(p => p.active && p.inStock);
+        const ar = state.lang === 'ar';
+
+        // Delivery / payment / WhatsApp FAQ
+        if (/توصيل|مندوب|تسليم|شحن|دفع|استلام|واتس|delivery|courier|pickup|cod|cash|whatsapp|shipping/.test(q)) {
+          const cf = state.settings.courierFee > 0 ? formatPrice(state.settings.courierFee) : t('free');
+          const pf = state.settings.pickupFee > 0 ? formatPrice(state.settings.pickupFee) : t('free');
+          return {
+            text: ar
+              ? `نوفر التوصيل داخل السعودية عبر خيارين:
+• مندوب توصيل لباب بيتك: ${cf}
+• تسليم مباشر: ${pf}
+الدفع عند الاستلام مفعّل حالياً، وتقدر ترسل طلبك مباشرة على واتساب (${state.settings.whatsapp}) مع حفظ السلة احتياطياً.`
+              : `We offer two options inside Saudi Arabia:
+• Courier delivery: ${cf}
+• Direct pickup: ${pf}
+Cash on Delivery is active, and you can send your order straight to WhatsApp (${state.settings.whatsapp}) while keeping your cart safe.`,
+            recs: []
+          };
+        }
+
+        // Budget extraction (Arabic or Western digits)
+        const normalizedDigits = q.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+        const budgetMatch = normalizedDigits.match(/(?:تحت|أقل من|اقل من|ميزانية|بحدود|under|below|max|budget)?\s*(\d{2,4})/);
+        const maxPrice = budgetMatch ? Number(budgetMatch[1]) : null;
+
+        // Category intent mapping
+        const catScores = {
+          perfumes: /عطر|عود|عطور|بشرة|عناية|شعر|perfume|oud|fragrance|skin|care/.test(q),
+          accessories: /ساعة|ساعات|محفظة|شنطة|إكسسوار|اكسسوار|watch|wallet|card|accessor/.test(q),
+          electronics: /سماعة|سماعات|شاحن|مكبر|صوت|إلكترون|الكترون|جوال|headphone|speaker|charger|tech|audio|electronic/.test(q),
+          fashion: /بليزر|قميص|ملابس|لبس|أزياء|ازياء|حقيبة|توت|shirt|blazer|linen|tote|bag|fashion/.test(q),
+          home: /قهوة|مبخرة|سيراميك|منزل|مطبخ|ديكور|coffee|incense|burner|ceramic|home|kitchen/.test(q)
+        };
+        const matchedCats = Object.keys(catScores).filter(k => catScores[k]);
+
+        let pool = available.slice();
+        if (matchedCats.length) {
+          const catFiltered = pool.filter(p => matchedCats.includes(p.category));
+          if (catFiltered.length) pool = catFiltered;
+        }
+        if (maxPrice) {
+          const priceFiltered = pool.filter(p => p.price <= maxPrice);
+          if (priceFiltered.length) pool = priceFiltered;
+        }
+
+        // Text keyword match fallback
+        const tokens = q.split(/\s+/).filter(w => w.length >= 2);
+        const scored = pool.map(p => {
+          const hay = `${p.nameAr} ${p.nameEn} ${p.descAr} ${p.descEn} ${getCategoryLabel(p.category)}`.toLowerCase();
+          let score = (p.rating || 4.5);
+          tokens.forEach(tok => { if (hay.includes(tok)) score += 3; });
+          if (/أرخص|ارخص|رخيص|توفير|cheap|budget|low/.test(q)) score += (1000 - p.price) / 100;
+          if (/أفضل|افضل|فخم|هدية|مناسب|مميز|best|gift|luxury|top/.test(q)) score += (p.rating || 4.5) * 2;
+          return { p, score };
+        }).sort((a, b) => b.score - a.score);
+
+        const recs = scored.slice(0, 3).map(x => x.p);
+        if (!recs.length) {
+          return {
+            text: ar ? 'ما لقيت منتج مطابق تماماً، لكن تقدر تتصفح كل التصنيفات أو تذكر لي ميزانيتك.' : 'I could not find an exact match, try sharing a budget or browsing our categories.',
+            recs: []
+          };
+        }
+
+        const reason = maxPrice
+          ? (ar ? `هذه أفضل الخيارات المتوفرة حالياً ضمن ميزانية ${maxPrice} ر.س:` : `Here are the best in-stock picks under ${maxPrice} SAR:`)
+          : matchedCats.length
+            ? (ar ? `اخترت لك هذه المنتجات المتوفرة من الفئة المطلوبة:` : `Here are our best in-stock picks matching your request:`)
+            : (ar ? `هذه أبرز ترشيحات JoyBoy المتوفرة لك الآن:` : `Here are top available picks from JoyBoy right now:`);
+
+        return { text: reason, recs };
+      }
+
+      async function queryCloudAiIfConfigured(query) {
+        const key = (state.settings.geminiApiKey || '').trim();
+        if (!key) return null;
+        try {
+          const catalogBrief = state.products
+            .filter(p => p.active && p.inStock)
+            .slice(0, 15)
+            .map(p => `- ${p.nameAr} / ${p.nameEn} (${p.price} SAR, ${getCategoryLabel(p.category)})`)
+            .join('\n');
+          const sysPrompt = `You are JoyBoy Store's concise helpful shopping assistant. Reply in ${state.lang === 'ar' ? 'friendly Saudi Arabic' : 'concise English'} in max 3 sentences. Delivery inside Saudi Arabia: Courier ${state.settings.courierFee} SAR, Pickup ${state.settings.pickupFee} SAR, Cash on Delivery, WhatsApp ${state.settings.whatsapp}. Available catalog:
+${catalogBrief}`;
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), 7000);
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(key)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            signal: ctrl.signal,
+            body: JSON.stringify({
+              contents: [{ role: 'user', parts: [{ text: `${sysPrompt}
+
+Customer: ${query}` }] }]
+            })
+          });
+          clearTimeout(timer);
+          if (!res.ok) return null;
+          const data = await res.json();
+          const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          return reply ? reply.trim() : null;
+        } catch (e) {
+          return null; // Seamless fallback to local engine
+        }
+      }
+
+      async function handleAiUserMessage(rawText) {
+        const text = String(rawText || '').trim();
+        if (!text) return;
+        const input = document.getElementById('aiInput');
+        if (input) input.value = '';
+        appendAiBubble('user', text);
+
+        const local = runLocalSmartEngine(text);
+        if (state.settings.geminiApiKey) {
+          const cloudText = await queryCloudAiIfConfigured(text);
+          if (cloudText) {
+            appendAiBubble('assistant', cloudText, local.recs);
+            return;
+          }
+        }
+        appendAiBubble('assistant', local.text, local.recs);
+      }
+
+      function initAiAssistant() {
+        const fab = document.getElementById('aiFabBtn');
+        const panel = document.getElementById('aiChatPanel');
+        const closeBtn = document.getElementById('aiCloseBtn');
+        const form = document.getElementById('aiForm');
+        if (!fab || !panel) return;
+
+        fab.addEventListener('click', () => {
+          panel.classList.toggle('hidden');
+          if (!panel.classList.contains('hidden') && !aiHistory.length) {
+            aiHistory.push('welcomed');
+            appendAiBubble('assistant', t('aiWelcome'), []);
+          }
+          renderAiQuickChips();
+          refreshIcons();
+        });
+        closeBtn.addEventListener('click', () => panel.classList.add('hidden'));
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          handleAiUserMessage(document.getElementById('aiInput').value);
+        });
+        renderAiQuickChips();
+      }
+
+      // Initialize app
+      applyLanguage();
+      initAiAssistant();
+    })();
+  </script>
+</body>
+</html>
